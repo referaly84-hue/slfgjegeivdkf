@@ -61,6 +61,7 @@ var TGI = {
   injury: "\u{1F691}",
   penalty: "\u{1F3AF}",
   penalty_miss: "\u274C",
+  pen_miss: "\u274C",
   pen_shootout_start: "\u{1F945}",
   pen_shootout_goal: "\u2705",
   pen_shootout_save: "\u{1F9E4}",

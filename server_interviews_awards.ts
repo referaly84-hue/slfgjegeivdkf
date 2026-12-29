@@ -13,6 +13,7 @@ export function registerInterviewsAwardsModule(__srvCtx: any) {
     buildTeamOfRound: { enumerable: true, configurable: true, get: () => buildTeamOfRound },
     ensureDistinctHalftimeSides: { enumerable: true, configurable: true, get: () => ensureDistinctHalftimeSides },
     ensureDistinctPostMatchSides: { enumerable: true, configurable: true, get: () => ensureDistinctPostMatchSides },
+    ensureDistinctPreMatchSides: { enumerable: true, configurable: true, get: () => ensureDistinctPreMatchSides },
     ensureMonthAwardsWithAI: { enumerable: true, configurable: true, get: () => ensureMonthAwardsWithAI },
     ensureRoundAwardsWithAI: { enumerable: true, configurable: true, get: () => ensureRoundAwardsWithAI },
     formatAwardMonthLabelRu: { enumerable: true, configurable: true, get: () => formatAwardMonthLabelRu },
@@ -246,7 +247,7 @@ function buildMatchPainPointsNote(params: {
   const goals = events.filter((e: any) => e?.type === "goal" || e?.type === "own_goal");
   const reds = events.filter((e: any) => e?.type === "red" || e?.type === "second_yellow");
   const vars = events.filter((e: any) => e?.type === "var" || e?.type === "ref_error" || e?.disallowedGoal);
-  const penMisses = events.filter((e: any) => e?.type === "pen_miss");
+  const penMisses = events.filter((e: any) => e?.type === "pen_miss" || e?.type === "penalty_miss");
   const lateGoals = goals.filter((e: any) => Number(e?.min || 0) >= 80);
   const ownGoals = goals.filter((e: any) => e?.type === "own_goal");
   const earlySubs = events.filter((e: any) => e?.type === "sub" && Number(e?.min || 0) <= 55);
@@ -345,21 +346,21 @@ function getMatchMotm(match: any, fixture: any, homeName: any, awayName: any, co
     b.saves - a.saves ||
     b.tackles - a.tackles
   )[0];
-  let headline = `«${best.name}: без сглаживания углов после ${homeName} — ${awayName}»`;
+  let headline = `${best.name}: без сглаживания углов после ${homeName} — ${awayName}`;
   if (best.goals >= 3) {
-    headline = `«${best.name} оформил хет-трик в матче ${homeName} — ${awayName}!»`;
+    headline = `${best.name} оформил хет-трик в матче ${homeName} — ${awayName}!`;
   } else if (best.goals === 2) {
-    headline = `«${best.name} оформил дубль в напряжённой встрече ${homeName} — ${awayName}»`;
+    headline = `${best.name} оформил дубль в напряжённой встрече ${homeName} — ${awayName}`;
   } else if (best.goals >= 1 && best.assists >= 1) {
-    headline = `«${best.name} (${best.goals}+${best.assists}) вытащил атаку в матче ${homeName} — ${awayName}»`;
+    headline = `${best.name} (${best.goals}+${best.assists}) вытащил атаку в матче ${homeName} — ${awayName}`;
   } else if (best.goals >= 1) {
-    headline = `«${best.name}: важный гол и честная оценка игры»`;
+    headline = `${best.name}: важный гол и честная оценка игры`;
   } else if (best.assists >= 2) {
-    headline = `«${best.name} отдал ${best.assists} голевые передачи в игре ${homeName} — ${awayName}»`;
+    headline = `${best.name} отдал ${best.assists} голевые передачи в игре ${homeName} — ${awayName}`;
   } else if (best.pos === "ВР" && best.saves >= 3) {
-    headline = `«${best.name} (${best.saves} сейвов) откровенно высказался о работе обороны»`;
+    headline = `${best.name} (${best.saves} сейвов) откровенно высказался о работе обороны`;
   } else if (best.tackles >= 3) {
-    headline = `«${best.name} выиграл ключевые стыки (${best.tackles} отборов) в нервной игре»`;
+    headline = `${best.name} выиграл ключевые стыки (${best.tackles} отборов) в нервной игре`;
   }
   const aiInt = match?.aiMotmInterview;
   const dyn = buildDynamicMotmInterview(fixture, best, homeName, awayName, coachHome, coachAway, match);
@@ -419,9 +420,20 @@ function getPosGroupRu(posRaw: string): "GK" | "DEF" | "MID" | "FWD" {
   return "MID";
 }
 
+const INTERVIEW_STOPWORDS = new Set([
+  "как", "что", "это", "для", "при", "или", "под", "над", "без", "про",
+  "его", "ваш", "ваша", "ваши", "вам", "вас", "нас", "нам", "наш", "наши",
+  "они", "ему", "были", "был", "была", "будет", "сегодня", "после", "матча",
+  "матче", "игры", "игре", "команда", "команды", "команде", "эпизод", "эпизоде",
+  "момент", "моменте", "скажите", "оцените", "считаете", "действительно",
+  "вообще", "очень", "просто", "так", "уже", "еще", "если", "когда", "почему",
+  "какую", "какой", "какие", "здесь", "было", "будем", "только", "чтобы"
+]);
+
 function normalizeInterviewQ(q: string): string {
   return String(q || "")
     .toLowerCase()
+    .replace(/ё/g, "е")
     .replace(/«[^»]*»/g, " ")
     .replace(/\d+[:\-]\d+|\d+/g, " ")
     .replace(/[^\p{L}\s]/gu, " ")
@@ -429,22 +441,91 @@ function normalizeInterviewQ(q: string): string {
     .trim();
 }
 
+function interviewStemTokens(s: string): Set<string> {
+  const norm = normalizeInterviewQ(s);
+  const out = new Set<string>();
+  if (!norm) return out;
+  for (const w of norm.split(" ")) {
+    if (w.length < 3 || INTERVIEW_STOPWORDS.has(w)) continue;
+    out.add(w.length >= 5 ? w.slice(0, 5) : w);
+  }
+  return out;
+}
+
 function areQuestionsTooSimilar(qA: string, qB: string): boolean {
   const nA = normalizeInterviewQ(qA);
   const nB = normalizeInterviewQ(qB);
   if (!nA || !nB) return false;
   if (nA === nB) return true;
-  const tokA = new Set(nA.split(" ").filter((w) => w.length >= 3));
-  const tokB = new Set(nB.split(" ").filter((w) => w.length >= 3));
+  const tokA = interviewStemTokens(qA);
+  const tokB = interviewStemTokens(qB);
   if (!tokA.size || !tokB.size) return false;
   let inter = 0;
   for (const w of tokA) if (tokB.has(w)) inter++;
   const union = tokA.size + tokB.size - inter;
-  return union > 0 && (inter / union) >= 0.58;
+  if (union > 0 && (inter / union) >= 0.45) return true;
+  const minSz = Math.min(tokA.size, tokB.size);
+  return minSz >= 3 && (inter / minSz) >= 0.72;
+}
+
+function dedupeQaListWithin(qa: InterviewQAItem[]): InterviewQAItem[] {
+  if (!Array.isArray(qa) || qa.length <= 1) return Array.isArray(qa) ? qa : [];
+  const kept: InterviewQAItem[] = [];
+  for (const item of qa) {
+    if (!item || (!item.question && !item.answer)) continue;
+    const dup = kept.some((k) =>
+      areQuestionsTooSimilar(k.question, item.question) ||
+      (item.answer && k.answer && areQuestionsTooSimilar(k.answer, item.answer))
+    );
+    if (!dup) kept.push(item);
+  }
+  return kept.length ? kept : [qa[0]];
+}
+
+function dedupeBlockWithin(block: any) {
+  if (!block || !Array.isArray(block.qa) || block.qa.length <= 1) return;
+  const next = dedupeQaListWithin(block.qa);
+  if (next.length) {
+    block.qa = next;
+    if (next[0]?.answer) block.quote = next[0].answer;
+  }
+}
+
+function dedupeTwoCoachSides(sides: any) {
+  if (!sides?.home || !sides?.away) return sides;
+  dedupeBlockWithin(sides.home);
+  dedupeBlockWithin(sides.away);
+  const homeQa: InterviewQAItem[] = Array.isArray(sides.home.qa) ? sides.home.qa : [];
+  const awayQa: InterviewQAItem[] = Array.isArray(sides.away.qa) ? sides.away.qa : [];
+  if (!homeQa.length || !awayQa.length) return sides;
+  const nextAwayQa: InterviewQAItem[] = [];
+  for (let i = 0; i < awayQa.length; i++) {
+    const item = awayQa[i];
+    const collides = homeQa.some((h) =>
+      areQuestionsTooSimilar(h.question, item.question) ||
+      areQuestionsTooSimilar(h.answer, item.answer)
+    );
+    if (!collides) {
+      nextAwayQa.push(item);
+    } else if (nextAwayQa.length === 0 && i === awayQa.length - 1) {
+      nextAwayQa.push(item);
+    }
+  }
+  if (nextAwayQa.length) {
+    sides.away.qa = nextAwayQa;
+    if (nextAwayQa[0]?.answer) sides.away.quote = nextAwayQa[0].answer;
+  }
+  return sides;
+}
+
+function ensureDistinctPreMatchSides(pre: any) {
+  return dedupeTwoCoachSides(pre);
 }
 
 function ensureDistinctHalftimeSides(ht: any, fallbackHt?: any) {
   if (!ht?.home || !ht?.away) return ht;
+  dedupeBlockWithin(ht.home);
+  dedupeBlockWithin(ht.away);
   const homeQa: InterviewQAItem[] = Array.isArray(ht.home.qa) ? ht.home.qa : [];
   const awayQa: InterviewQAItem[] = Array.isArray(ht.away.qa) ? ht.away.qa : [];
   if (!homeQa.length || !awayQa.length) return ht;
@@ -480,28 +561,120 @@ function ensureDistinctHalftimeSides(ht: any, fallbackHt?: any) {
 }
 
 function ensureDistinctPostMatchSides(post: any) {
-  if (!post?.home || !post?.away) return post;
-  const homeQa: InterviewQAItem[] = Array.isArray(post.home.qa) ? post.home.qa : [];
-  const awayQa: InterviewQAItem[] = Array.isArray(post.away.qa) ? post.away.qa : [];
-  if (!homeQa.length || !awayQa.length) return post;
-  const nextAwayQa: InterviewQAItem[] = [];
-  for (let i = 0; i < awayQa.length; i++) {
-    const item = awayQa[i];
-    const collides = homeQa.some((h) =>
-      areQuestionsTooSimilar(h.question, item.question) ||
-      areQuestionsTooSimilar(h.answer, item.answer)
-    );
-    if (!collides) {
-      nextAwayQa.push(item);
-    } else if (nextAwayQa.length === 0 && i === awayQa.length - 1) {
-      nextAwayQa.push(item);
+  return dedupeTwoCoachSides(post);
+}
+
+const FEM_TO_MASC_VERBS: Record<string, string> = {
+  "перебила": "перебил",
+  "прижала": "прижал",
+  "забила": "забил",
+  "выиграла": "выиграл",
+  "проиграла": "проиграл",
+  "сыграла": "сыграл",
+  "вела": "вёл",
+  "создала": "создал",
+  "контролировала": "контролировал",
+  "осталась": "остался",
+  "выглядела": "выглядел",
+  "показала": "показал",
+  "сумела": "сумел",
+  "смогла": "смог",
+  "потеряла": "потерял",
+  "упустила": "упустил",
+  "отыгралась": "отыгрался",
+  "пропустила": "пропустил",
+  "уступила": "уступил",
+  "отдала": "отдал",
+  "доминировала": "доминировал",
+  "навязывала": "навязывал",
+  "заставила": "заставил",
+  "выдержала": "выдержал",
+  "развалилась": "развалился"
+};
+
+function fixClubDeclensionRu(text: string, clubNames: string[]): string {
+  let out = String(text || "");
+  if (!out) return out;
+  const mascClubs = [...new Set(clubNames.map((n) => String(n || "").trim()).filter((n) =>
+    n.length >= 3 && !/\s/.test(n) && /[бвгджзклмнпрстфхцчшщ]$/i.test(n)
+  ))];
+  for (const club of mascClubs) {
+    const escClub = club.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    out = out.replace(new RegExp(`(?<![А-Яа-яЁё])(у|от|из|для|против|без|до)\\s+«${escClub}»`, "gi"), `$1 «${club}а»`);
+    out = out.replace(new RegExp(`(?<![А-Яа-яЁё])(позволили|позволил|дали|дал|уступили|уступил|проиграли|проиграл|мешали|мешал|к)\\s+«${escClub}»`, "gi"), `$1 «${club}у»`);
+    out = out.replace(new RegExp(`(?<![А-Яа-яЁё])(с|со|над|перед|между)\\s+«${escClub}»`, "gi"), `$1 «${club}ом»`);
+    const verbList = Object.keys(FEM_TO_MASC_VERBS).join("|");
+    out = out.replace(new RegExp(`(«${escClub}»(?:\\s+(?:реально|просто|сегодня|почти|всё-таки|все-таки|даже|ещё|еще|очень|сильно|явно|напрочь|буквально))?\\s+)(${verbList})(?![А-Яа-яЁё])`, "gi"), (_m, pref, verb) => {
+      const repl = FEM_TO_MASC_VERBS[String(verb).toLowerCase()] || verb;
+      return `${pref}${repl}`;
+    });
+  }
+  return out;
+}
+
+function sanitizeInterviewBlockDeclension(block: any, clubNames: string[]) {
+  if (!block || typeof block !== "object" || !clubNames.length) return;
+  if (typeof block.headline === "string" && block.headline) {
+    block.headline = stripOuterQuotes(fixClubDeclensionRu(block.headline, clubNames));
+  }
+  if (typeof block.quote === "string" && block.quote) {
+    block.quote = fixClubDeclensionRu(block.quote, clubNames);
+  }
+  if (Array.isArray(block.qa)) {
+    for (const item of block.qa) {
+      if (!item) continue;
+      if (typeof item.question === "string") item.question = fixClubDeclensionRu(item.question, clubNames);
+      if (typeof item.answer === "string") item.answer = fixClubDeclensionRu(item.answer, clubNames);
     }
   }
-  if (nextAwayQa.length) {
-    post.away.qa = nextAwayQa;
-    if (nextAwayQa[0]?.answer) post.away.quote = nextAwayQa[0].answer;
+}
+
+function sanitizeHalftimeAttribution(ht: any, events: any[]) {
+  if (!ht || !Array.isArray(events) || !events.length) return ht;
+  const fh = getFirstHalfEvents(events);
+  const penFouls = fh.filter((e: any) => e?.type === "foul" && /пенальт|точк|штрафн/i.test(String(e.text || "")) || (e?.type === "foul" && fh.some((p: any) => p?.type === "penalty" && Math.abs((Number(p.min) * 60 + Number(p.sec || 0)) - (Number(e.min) * 60 + Number(e.sec || 0))) <= 120)));
+  for (const side of ["home", "away"] as const) {
+    const block = ht[side];
+    if (!block || !Array.isArray(block.qa) || block.qa.length <= 1) continue;
+    const pName = String(block.playerName || "").trim();
+    const pLast = pName.split(/\s+/).filter(Boolean).pop()?.toLowerCase() || "";
+    const pStem = pLast.length >= 4 ? pLast.slice(0, Math.max(4, pLast.length - 2)) : pLast;
+    if (!pStem) continue;
+    const sideFouls = penFouls.filter((e: any) => e.team === side);
+    const involvedInPenFoul = sideFouls.some((e: any) => {
+      const names = Array.isArray(e.players) ? e.players.map((x: any) => String(x || "").toLowerCase()) : [];
+      return names.some((nm: string) => nm.includes(pStem));
+    });
+    if (sideFouls.length > 0 && !involvedInPenFoul) {
+      const filtered = block.qa.filter((item: InterviewQAItem) => {
+        const q = String(item?.question || "").toLowerCase();
+        const asksPersonalPenalty = /(ваш|вы|ваше|вас|тебе|ты|твой).*(пенальт|точк|прив[её]з|сфолил)/.test(q) ||
+          /(пенальт|точк|прив[её]з|сфолил).*(ваш|вы|ваше|вас|тебе|ты|твой)/.test(q);
+        return !asksPersonalPenalty;
+      });
+      if (filtered.length) {
+        block.qa = filtered;
+        if (filtered[0]?.answer) block.quote = filtered[0].answer;
+      }
+    }
   }
-  return post;
+  return ht;
+}
+
+function polishMatchInterviews(iv: any, clubNames: string[], events: any[]) {
+  if (!iv || typeof iv !== "object") return iv;
+  for (const block of [iv.preMatch?.home, iv.preMatch?.away, iv.halftime?.home, iv.halftime?.away, iv.postMatch?.home, iv.postMatch?.away, iv.motm]) {
+    if (!block) continue;
+    sanitizeInterviewBlockDeclension(block, clubNames);
+    dedupeBlockWithin(block);
+  }
+  if (iv.preMatch) ensureDistinctPreMatchSides(iv.preMatch);
+  if (iv.halftime) {
+    sanitizeHalftimeAttribution(iv.halftime, events);
+    ensureDistinctHalftimeSides(iv.halftime);
+  }
+  if (iv.postMatch) ensureDistinctPostMatchSides(iv.postMatch);
+  return iv;
 }
 
 function pickHalftimeInterviewPlayer(side: "home" | "away", f: any, ctx: any, events: any[]) {
@@ -668,14 +841,21 @@ async function generateMatchInterviewsWithAI(params: {
     const secondHalfEvLines: string[] = [];
     let subsCount = 0;
     let cardsCount = 0;
+    const hasHtMarkerEv = events.some((ev: any) => ev?.type === "halftime");
+    let seenHtEv = false;
     for (const ev of events) {
+      if (ev?.type === "halftime") {
+        seenHtEv = true;
+        continue;
+      }
       if (ev?.type === "sub") subsCount++;
       if (ev?.type === "yellow" || ev?.type === "red") cardsCount++;
-      if (["goal", "own_goal", "red", "penalty", "var", "ref_error", "post", "save", "sub", "injury"].includes(ev?.type)) {
+      if (["goal", "own_goal", "red", "penalty", "pen_miss", "penalty_miss", "var", "ref_error", "post", "save", "sub", "injury"].includes(ev?.type)) {
         const sLbl = ev.team === "home" ? homeName : ev.team === "away" ? awayName : "";
         const pl = Array.isArray(ev.players) && ev.players.length ? ` (${ev.players.join(", ")})` : "";
         const line = `${ev.min}' ${ev.type}${sLbl ? ` [${sLbl}]` : ""}${pl}: ${String(ev.text || "").slice(0, 95)}`;
-        if (Number(ev?.min || 0) <= 45) {
+        const isFirstHalf = hasHtMarkerEv ? !seenHtEv : Number(ev?.min || 0) <= 45;
+        if (isFirstHalf) {
           if (firstHalfEvLines.length < 14) firstHalfEvLines.push(line);
         } else {
           if (secondHalfEvLines.length < 16) secondHalfEvLines.push(line);
@@ -833,8 +1013,7 @@ ${secondHalfEvLines.length ? secondHalfEvLines.join("\n") : "Второй тай
     return null;
   }
   if (baseObj.source !== "ai") return null;
-  ensureDistinctHalftimeSides(baseObj.halftime);
-  ensureDistinctPostMatchSides(baseObj.postMatch);
+  polishMatchInterviews(baseObj, [homeName, awayName], events);
   return baseObj;
 }
 
@@ -1004,8 +1183,7 @@ function assembleMatchInterviewsFromParts(params: {
   if (!hasPostAwayAi) fallback.postMatch.away = null;
   if (!hasPostHomeAi && !hasPostAwayAi) fallback.postMatch = null;
   if (fallback.motm && !hasMotmAi) fallback.motm = null;
-  if (fallback.halftime) ensureDistinctHalftimeSides(fallback.halftime);
-  if (fallback.postMatch) ensureDistinctPostMatchSides(fallback.postMatch);
+  polishMatchInterviews(fallback, [homeName, awayName], events);
 
   return {
     interviews: fallback,
@@ -1301,7 +1479,7 @@ function collectRoundAwardsData(round: any, comp: any, fixtures: any[], matchesM
     const events = Array.isArray(m?.events) ? m.events : (Array.isArray(f.events) ? f.events : []);
     const keyEvs: string[] = [];
     for (const ev of events) {
-      if (["goal", "own_goal", "pen_goal", "pen_miss", "red", "var"].includes(ev?.type) || ev?.disallowedGoal) {
+      if (["goal", "own_goal", "pen_goal", "pen_miss", "penalty_miss", "red", "var"].includes(ev?.type) || ev?.disallowedGoal) {
         const sTag = ev.team === "home" ? hName : ev.team === "away" ? aName : "";
         const txt = String(ev.text || "").replace(/\s+/g, " ").trim().slice(0, 110);
         keyEvs.push(`${ev.min}' ${ev.type}${sTag ? ` (${sTag})` : ""}: ${txt}`);

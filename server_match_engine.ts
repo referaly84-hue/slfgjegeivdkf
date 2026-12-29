@@ -56,7 +56,7 @@ export function registerMatchEngineModule(__srvCtx: ServerContext) {
 
 var PRE_TYPES = new Set("commentator_intro tactical_note stat_display fact crowd incident lineup walkout anthem coin_toss photo warmup kickoff_buildup".split(" "));
 
-var TYPES = new Set(("kickoff possession pass dribble tackle duel foul yellow red shot save miss post goal own_goal penalty offside corner freekick injury sub var ref_error incident cooling_break kit_issue verbal_warning highlight fact halftime fulltime " + [...PRE_TYPES].join(" ")).split(" "));
+var TYPES = new Set(("kickoff possession pass dribble tackle duel foul yellow red shot save miss pen_miss post goal own_goal penalty offside corner freekick injury sub var ref_error incident cooling_break kit_issue verbal_warning highlight fact halftime fulltime " + [...PRE_TYPES].join(" ")).split(" "));
 
 var NONACT_TYPES =  new Set([...PRE_TYPES, "var", "incident", "cooling_break", "highlight", "kit_issue", "verbal_warning", "fact"]);
 
@@ -448,8 +448,9 @@ var EVENT_TYPE_ALIASES: Record<string, string> = {
   attempt: "shot",
   penalty_kick: "penalty",
   pen: "penalty",
-  penalty_miss: "miss",
-  missed_penalty: "miss",
+  penalty_miss: "pen_miss",
+  missed_penalty: "pen_miss",
+  missed_pen: "pen_miss",
   wide: "miss",
   over: "miss",
   penalty_saved: "save",
@@ -1770,6 +1771,7 @@ function normalizeEvents(raw: any, a: number, b: number, ctx: any, prev: any[], 
   if ((minEv > 0 || b >= 1) && out.length > 0) {
     out = diversifyMatchEvents(out, prev, ctx);
     out = dedupeExactMatchEvents(out, prev);
+    sanitizeVarPenaltyParticipantText(out, ctx, prev);
   }
   if (ctx?.supportsVar !== false && minEv > 0 && out.length > 1) {
     const maxAllowedMin = (breakMins.includes(b) || b >= totalMin) ? b + 9 : b + 2;
@@ -1823,14 +1825,71 @@ function normalizeEvents(raw: any, a: number, b: number, ctx: any, prev: any[], 
   return out;
 }
 
+function getLastNameWord(name: string): string {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : "";
+}
+
+function sanitizeVarPenaltyParticipantText(events: any[], ctx: any, prev: any[] = []) {
+  if (!Array.isArray(events) || !events.length || !ctx?.lineup) return;
+  const all = [...(Array.isArray(prev) ? prev.slice(-12) : []), ...events];
+  const offset = Array.isArray(prev) ? Math.min(prev.length, 12) : 0;
+  for (let i = 0; i < events.length; i++) {
+    const ev = events[i];
+    if (!ev || ev.type !== "var" || !ev.text) continue;
+    const txt = String(ev.text);
+    if (!/пенальт|точк|одиннадцатиметров|штрафн/i.test(txt)) continue;
+    const evT = Number(ev.min || 0) * 60 + Number(ev.sec || 0);
+    let foulEv: any = null;
+    for (let j = offset + i - 1; j >= 0 && j >= offset + i - 6; j--) {
+      const cand = all[j];
+      if (!cand) continue;
+      if (cand.type === "penalty" || cand.type === "halftime" || cand.type === "fulltime") break;
+      const candT = Number(cand.min || 0) * 60 + Number(cand.sec || 0);
+      if (evT - candT > 120) break;
+      if (cand.type === "foul" && Array.isArray(cand.players) && cand.players.length >= 2) {
+        foulEv = cand;
+        break;
+      }
+    }
+    if (!foulEv) continue;
+    const defSide = foulEv.team === "home" ? "home" : foulEv.team === "away" ? "away" : "";
+    const attSide = defSide === "home" ? "away" : defSide === "away" ? "home" : "";
+    if (!attSide) continue;
+    const takerPid = ctx?.lineup?.[attSide]?.roles?.penalty;
+    if (!takerPid) continue;
+    const takerFull = String(ctx?.names?.[takerPid] || "").trim();
+    const takerLast = getLastNameWord(takerFull);
+    const fouledFull = String(foulEv.players[1] || "").trim();
+    const fouledLast = getLastNameWord(fouledFull);
+    if (!takerLast || !fouledLast || takerLast.length < 3 || fouledLast.length < 3) continue;
+    const normTaker = __srvCtx.norm(takerLast);
+    const normFouled = __srvCtx.norm(fouledLast);
+    if (normTaker === normFouled) continue;
+    const foulPids = Array.isArray(foulEv.pids) ? foulEv.pids.map(String) : [];
+    const foulNamesNorm = foulEv.players.map((p: any) => __srvCtx.norm(String(p || "")));
+    if (foulPids.includes(String(takerPid)) || foulNamesNorm.some((nm: string) => nm.includes(normTaker))) continue;
+    const takerStem = takerLast.slice(0, Math.max(4, takerLast.length - 2));
+    const fouledStem = fouledLast.slice(0, Math.max(4, fouledLast.length - 2));
+    const txtLow = txt.toLowerCase();
+    if (txtLow.includes(fouledStem.toLowerCase())) continue;
+    const reTaker = new RegExp(`(?<![А-Яа-яЁё])${takerStem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[а-яё]*`, "gi");
+    if (reTaker.test(txt)) {
+      ev.text = txt.replace(new RegExp(`(?<![А-Яа-яЁё])${takerStem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[а-яё]*`, "gi"), () => fouledLast);
+    }
+  }
+}
+
 function rescore(events: any[]) {
-  let h = 0, a = 0;
+  let h = 0, a = 0, htSeen = 0;
   for (const e of events) {
     if (e.type === "goal" || e.type === "own_goal") {
       if (e.team === "home") h++;
       else if (e.team === "away") a++;
     }
     e.score = [h, a];
+    e.period = htSeen + 1;
+    if (e.type === "halftime") htSeen++;
   }
   return [h, a];
 }
@@ -3289,8 +3348,8 @@ function buildMatchShotMap(events: any[], ctx: any) {
       return;
     }
 
-    if ((e.type === "miss" || e.type === "post") && ok) {
-      const isPen = open ? open.isPenalty : (pendingPenaltySide === s && Math.abs(tSec - pendingPenaltyTime) <= 180);
+    if ((e.type === "miss" || e.type === "pen_miss" || e.type === "post") && ok) {
+      const isPen = e.type === "pen_miss" || (open ? open.isPenalty : (pendingPenaltySide === s && Math.abs(tSec - pendingPenaltyTime) <= 180));
       if (isPen) pendingPenaltySide = null;
       const isFk = open ? open.isFreekick : (!isPen && lastFkSide === s && Math.abs(tSec - lastFkTime) <= 25);
       pushShot({
@@ -3298,7 +3357,7 @@ function buildMatchShotMap(events: any[], ctx: any) {
         attSide: open ? open.s : s,
         shooterPid: open?.pid || p0,
         gkPid: activeGk[o],
-        outcome: e.type,
+        outcome: e.type === "pen_miss" ? "miss" : e.type,
         shotEv: open?.ev || null,
         outcomeEv: e,
         xg: open ? open.xg : (Number(e.xg) || (isPen ? 0.76 : 0.06)),
@@ -3495,10 +3554,11 @@ function computeStats(events: any[], ctx: any, opts: any = null) {
         open = null;
         break;
       case "miss":
+      case "pen_miss":
       case "post":
         if (ok && T && !open) {
           T.sh++;
-          T.xg += 0.05;
+          T.xg += e.type === "pen_miss" ? 0.76 : 0.05;
           if (p0) pl(p0).sh++;
         }
         open = null;
@@ -4260,6 +4320,13 @@ ${__srvCtx.esc(__srvCtx.compName(f))}, ${__srvCtx.esc(__srvCtx.roundLabel(f))}${
     }
     const e = m.events[curF.pos++];
     if (e && e.i == null) e.i = curF.pos - 1;
+    if (e && e.period == null) {
+      let htBefore = 0;
+      for (let pi = 0; pi < curF.pos - 1; pi++) {
+        if (m.events[pi]?.type === "halftime") htBefore++;
+      }
+      e.period = htBefore + 1;
+    }
     curF.hg = e.score[0];
     curF.ag = e.score[1];
     const hasWatchers = (live[id]?.clients?.size || 0) > 0;
@@ -4269,11 +4336,12 @@ ${__srvCtx.esc(__srvCtx.compName(f))}, ${__srvCtx.esc(__srvCtx.roundLabel(f))}${
     pushLive(id, { type: "event", e, ...liveSnap });
     __srvCtx.tgEvent(curF, e);
     let sentHalftimeIv = false;
+    const hasHtEvent = Array.isArray(m.events) && m.events.some((ev: any) => ev?.type === "halftime");
     const htMinThr = (() => { const bm = __srvCtx.resolveMatchFormat(curF).breakMinutes; return bm.length ? bm[0] + 1 : Infinity; })();
-    if (e.type === "halftime" || (Number(e.min) >= htMinThr && !curF.tgInterviewsSent?.halftime && !m.light)) {
+    if (e.type === "halftime" || (!hasHtEvent && Number(e.min) >= htMinThr && !curF.tgInterviewsSent?.halftime && !m.light)) {
       sentHalftimeIv = __srvCtx.tgSendMatchInterviews(curF, m, "halftime");
     }
-    const isKeyLiveEvent = sentHalftimeIv || e.type === "goal" || e.type === "own_goal" || e.type === "red" || e.type === "pen_goal" || e.type === "halftime" || e.type === "fulltime";
+    const isKeyLiveEvent = sentHalftimeIv || e.type === "goal" || e.type === "own_goal" || e.type === "red" || e.type === "pen_goal" || e.type === "pen_miss" || e.type === "penalty_miss" || e.type === "halftime" || e.type === "fulltime";
     if (isKeyLiveEvent || now - lastLiveSaveAt >= 15e3) {
       lastLiveSaveAt = now;
       persistFixtureFast(curF);
@@ -4320,17 +4388,20 @@ async function finish(id: string, opts: { recovery?: boolean } = {}) {
   try {
   const finishMf = __srvCtx.resolveMatchFormat(f);
   const finishHtThr = finishMf.breakMinutes.length ? finishMf.breakMinutes[0] + 1 : Infinity;
-  if (!isRecovery && !m.light && Array.isArray(m.events) && (f.pos || 0) < m.events.length) {
+  const hasFinishEvents = Array.isArray(m.events) && m.events.length > 0;
+  const scoredFinish = hasFinishEvents ? rescore(m.events) : null;
+  const hasFinishHtEvent = hasFinishEvents && m.events.some((ev: any) => ev?.type === "halftime");
+  if (!isRecovery && !m.light && hasFinishEvents && (f.pos || 0) < m.events.length) {
     for (let idx = f.pos || 0; idx < m.events.length; idx++) {
       const ev = m.events[idx];
       __srvCtx.tgEvent(f, ev);
-      if (ev?.type === "halftime" || (Number(ev?.min) >= finishHtThr && !f.tgInterviewsSent?.halftime)) {
+      if (ev?.type === "halftime" || (!hasFinishHtEvent && Number(ev?.min) >= finishHtThr && !f.tgInterviewsSent?.halftime)) {
         __srvCtx.tgSendMatchInterviews(f, m, "halftime");
       }
     }
   }
-  if (Array.isArray(m.events) && m.events.length > 0) {
-    const [rh, ra] = rescore(m.events);
+  if (scoredFinish) {
+    const [rh, ra] = scoredFinish;
     f.final = [rh, ra];
     f.hg = rh;
     f.ag = ra;
@@ -4625,7 +4696,7 @@ async function finish(id: string, opts: { recovery?: boolean } = {}) {
   }
   let lightHighlights = "";
   if (m.light && Array.isArray(m.events) && m.events.length > 0) {
-    const keyEvs = m.events.filter((ev: any) => ["goal", "own_goal", "red", "second_yellow", "penalty_miss"].includes(ev.type));
+    const keyEvs = m.events.filter((ev: any) => ["goal", "own_goal", "red", "second_yellow", "pen_miss", "penalty_miss"].includes(ev.type));
     if (keyEvs.length) {
       lightHighlights = "\n" + keyEvs.map((ev: any) => `${__srvCtx.TGI[ev.type] || "•"} ${ev.min}' ${__srvCtx.esc(ev.text || ev.players?.[0] || "")}`).join("\n");
     }

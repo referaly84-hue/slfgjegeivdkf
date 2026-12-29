@@ -368,7 +368,7 @@ ${!f.tech && motm && motmPlayer ? `
     </div>
     <div class="motm-rating" title="Оценка за матч">${motmPlayer.rating != null ? motmPlayer.rating : '—'}</div>
   </div>
-  <div style="margin-top:8px;font-size:13.5px;color:var(--ink)">${__cliCtx.e(motm.headline || motm.interview?.headline || '')}</div>
+  <div style="margin-top:8px;font-size:13.5px;color:var(--ink)">${(() => { const h = String(motm.headline || motm.interview?.headline || '').trim().replace(/^[«"“]+|[»"”]+$/g, '').trim(); return h ? `«${__cliCtx.e(h)}»` : ''; })()}</div>
 </div>` : ''}
 <div class="tabs" id="mt">${[['live', 'Трансляция'], ['stats', 'Статистика'], ['lineups', 'Составы'], ['h2h', 'Последние встречи'], ...(!f.tech && (M.interviews || motm || f.status === 'live' || f.status === 'done') ? [['interview', '🎙️ Интервью и MOTM']] : []), ...(__cliCtx.S.me?.role === 'admin' ? [['admin', 'Админ']] : [])].map(([k, t]: any) => `<button data-k="${k}" class="${k === mtab ? 'on' : ''}">${t}</button>`).join('')}</div>
 <div id="mbody"></div>`);
@@ -498,7 +498,7 @@ function paintMatch() {
       const prevChrono = chronoIdx > 0 ? evs[chronoIdx - 1] : null;
       const isGoal = x.type === 'goal' || x.type === 'own_goal' || x.type === 'pen_shootout_goal';
       const isFact = x.type === 'fact';
-      const cls = isGoal ? 'goal' : (x.type === 'red' || x.type === 'pen_shootout_miss') ? 'red' : isFact ? 'fact' : ['yellow', 'injury', 'penalty', 'sub', 'pen_shootout_start', 'pen_shootout_save', 'var', 'ref_error', 'highlight', 'incident', 'halftime', 'fulltime'].includes(x.type) || x.disallowedGoal || x.varPause ? 'key' : ['commentator_intro', 'tactical_note', 'stat_display'].includes(x.type) ? 'commentary' : '';
+      const cls = isGoal ? 'goal' : (x.type === 'red' || x.type === 'pen_shootout_miss' || x.type === 'pen_miss' || x.type === 'penalty_miss') ? 'red' : isFact ? 'fact' : ['yellow', 'injury', 'penalty', 'sub', 'pen_shootout_start', 'pen_shootout_save', 'var', 'ref_error', 'highlight', 'incident', 'halftime', 'fulltime'].includes(x.type) || x.disallowedGoal || x.varPause ? 'key' : ['commentator_intro', 'tactical_note', 'stat_display'].includes(x.type) ? 'commentary' : '';
       const tLogo = x.team === 'home' ? (f.homeLogo || __cliCtx.teamLogo(f.home)) : (x.team === 'away' ? (f.awayLogo || __cliCtx.teamLogo(f.away)) : null);
       const evIcon = __cliCtx.EVI[x.type] || '·';
       const EVENT_LABELS: Record<string, string> = {
@@ -1294,7 +1294,7 @@ function paintMatch() {
         </div>
         <div class="motm-rating" title="Оценка">${p.rating != null ? p.rating : '—'}</div>
       </div>
-      <p style="margin:10px 0 0;font-size:14px;color:var(--ink)">${__cliCtx.e(motm.headline || motm.interview?.headline || '')}</p>
+      <p style="margin:10px 0 0;font-size:14px;color:var(--ink)">${(() => { const h = String(motm.headline || motm.interview?.headline || '').trim().replace(/^[«"“]+|[»"”]+$/g, '').trim(); return h ? `«${__cliCtx.e(h)}»` : ''; })()}</p>
       <div class="row" style="margin-top:10px;gap:8px">
         ${p.goals ? `<span class="tag" style="background:#e3f4e8;border-color:var(--green)">⚽ Голы: ${p.goals}</span>` : ''}
         ${p.assists ? `<span class="tag" style="background:#e3f4e8;border-color:var(--green)">🎯 Передачи: ${p.assists}</span>` : ''}

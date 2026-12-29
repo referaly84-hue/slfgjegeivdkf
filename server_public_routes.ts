@@ -741,7 +741,7 @@ __srvCtx.app.post("/api/match/:id/interview", async (req: any, res: any) => {
     .map((ev: any) => `${ev.min}' ${ev.player || ""} (${ev.team === "home" ? HName : AName})`)
     .join("; ");
   const frictionEvs = evList
-    .filter((ev: any) => ["red", "yellow", "var", "ref_error", "pen_miss", "own_goal"].includes(ev.type) || ev.disallowedGoal)
+    .filter((ev: any) => ["red", "yellow", "var", "ref_error", "pen_miss", "penalty_miss", "own_goal"].includes(ev.type) || ev.disallowedGoal)
     .slice(0, 8)
     .map((ev: any) => `${ev.min}' ${ev.type}${ev.player ? ` (${ev.player})` : ""}`)
     .join("; ");

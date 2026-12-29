@@ -468,7 +468,7 @@ function buildClownCoachNominees(
         if (evSide !== side) continue;
         if (ev.type === "red" || ev.type === "second_yellow") r.reds += 1;
         if (ev.type === "own_goal") r.ownGoals += 1;
-        if (ev.type === "penalty_miss" || ev.type === "missed_pen") r.missedPens += 1;
+        if (ev.type === "pen_miss" || ev.type === "penalty_miss" || ev.type === "missed_pen") r.missedPens += 1;
       }
     }
   }
@@ -615,12 +615,12 @@ function buildAbsurdVarNominees(
       if (candidates.some((c) => c.matchId === f.id)) continue;
       const m = ctx.getMatch(f.id);
       const events: any[] = Array.isArray(m?.events) ? m.events : [];
-      const dramaEv = events.find((ev) => ev && (ev.type === "red" || ev.type === "penalty_miss" || ev.type === "penalty"));
+      const dramaEv = events.find((ev) => ev && (ev.type === "red" || ev.type === "pen_miss" || ev.type === "penalty_miss" || ev.type === "penalty"));
       if (!dramaEv) continue;
       const min = Number(dramaEv.min || 0);
       const hName = ctx.tn(f.home) || "Хозяева";
       const aName = ctx.tn(f.away) || "Гости";
-      const kindLbl = dramaEv.type === "red" ? "Удаление" : dramaEv.type === "penalty_miss" ? "Незаб. пенальти" : "Пенальти";
+      const kindLbl = dramaEv.type === "red" ? "Удаление" : (dramaEv.type === "pen_miss" || dramaEv.type === "penalty_miss") ? "Незаб. пенальти" : "Пенальти";
       candidates.push({
         id: `vard_${String(f.id).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 28)}_${min}`,
         category: "absurd_var",

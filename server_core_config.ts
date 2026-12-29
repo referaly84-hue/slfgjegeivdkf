@@ -1332,7 +1332,7 @@ async function computeMatchRatingsWithAI(match: any, fixture: any, homeName: any
       bigMissCount[p0] = (bigMissCount[p0] || 0) + 1;
     }
     if ([
-      "goal", "own_goal", "penalty", "pen_goal", "pen_miss", "save",
+      "goal", "own_goal", "penalty", "pen_goal", "pen_miss", "penalty_miss", "save",
       "post", "red", "yellow", "var", "ref_error", "injury", "sub",
       "pen_shootout_goal", "pen_shootout_save", "pen_shootout_miss"
     ].includes(ev?.type) || ev?.disallowedGoal) {

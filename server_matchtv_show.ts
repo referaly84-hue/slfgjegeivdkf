@@ -1211,7 +1211,7 @@ export function createMatchTvController(ctx: MatchTvShowContext) {
       } else if (type === "yellow" || type === "yellow_card") {
         const yLabel = `${minTag} 🟨 Предупреждение: ${player || "игрок"}${teamName ? ` (${teamName})` : ""}${descShort ? ` — ${descShort}` : ""}`;
         if (cards.length < 6) cards.push(yLabel);
-      } else if (type === "var" || type === "var_cancel" || type === "penalty" || type === "penalty_miss" || type === "missed_pen" || type === "ref_error") {
+      } else if (type === "var" || type === "var_cancel" || type === "penalty" || type === "pen_miss" || type === "penalty_miss" || type === "missed_pen" || type === "ref_error") {
         const fallbackDesc =
           type.includes("miss")
             ? `Нереализованный пенальти (${player || teamName})`

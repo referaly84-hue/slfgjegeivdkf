@@ -938,9 +938,25 @@ function tgEvent(f: any, e: any) {
   const icon = __srvCtx.TGI[e.type] || "\u26A1";
   const hName = __srvCtx.esc(__srvCtx.sideDisplayName(f, "home"));
   const aName = __srvCtx.esc(__srvCtx.sideDisplayName(f, "away"));
-  const score = e.score ? `${e.score[0]}:${e.score[1]}` : `${f.hg ?? 0}:${f.ag ?? 0}`;
-  const pre = typeof e.min === "number" && e.min < 0;
-  const minute = pre ? "\u0434\u043E \u043C\u0430\u0442\u0447\u0430" : e.min !== void 0 && e.min !== null ? `${e.min}'` : "";
+  const hasEventScore = Array.isArray(e.score) && e.score.length >= 2 && Number.isFinite(Number(e.score[0])) && Number.isFinite(Number(e.score[1]));
+  const rawMin = e.min !== void 0 && e.min !== null && e.min !== "" ? Number(e.min) : NaN;
+  const hasMin = Number.isFinite(rawMin);
+  const kMin = hasMin ? rawMin : 0;
+  const kPeriodRaw = Number(e.period);
+  const hasPeriod = Number.isFinite(kPeriodRaw) && kPeriodRaw >= 1;
+  const htSeen = Number(f._tgHalftimeSeen || 0);
+  if (e.type === "kickoff" && kMin <= 5 && !hasPeriod && f.status === "live") {
+    f._tgHalftimeSeen = 0;
+  }
+  const effPeriod = hasPeriod ? kPeriodRaw : (htSeen > 0 ? htSeen + 1 : 0);
+  const isEarlyDelayedKickoff = e.type === "kickoff" && f.status === "done" && (effPeriod === 1 || (!effPeriod && kMin <= 5));
+  const score = hasEventScore
+    ? `${Number(e.score[0])}:${Number(e.score[1])}`
+    : isEarlyDelayedKickoff
+      ? "0:0"
+      : `${f.hg ?? 0}:${f.ag ?? 0}`;
+  const pre = hasMin && kMin < 0;
+  const minute = pre ? "\u0434\u043E \u043C\u0430\u0442\u0447\u0430" : hasMin ? `${kMin}'` : "";
   const text = __srvCtx.esc(e.text || "");
   if (!text && !["kickoff", "halftime", "fulltime"].includes(e.type)) return;
   let title = "";
@@ -958,7 +974,7 @@ function tgEvent(f: any, e: any) {
     title = `\u26BD <b>\u0413\u041E\u041B! ${hName} ${score} ${aName}</b> (${minute})`;
   } else if (e.type === "penalty") {
     title = `\u{1F3AF} <b>\u041F\u0415\u041D\u0410\u041B\u042C\u0422\u0418! ${hName} ${score} ${aName}</b> (${minute})`;
-  } else if (e.type === "penalty_miss") {
+  } else if (e.type === "pen_miss" || e.type === "penalty_miss") {
     title = `\u274C <b>\u041D\u0415\u0417\u0410\u0411\u0418\u0422\u042B\u0419 \u041F\u0415\u041D\u0410\u041B\u042C\u0422\u0418! ${hName} ${score} ${aName}</b> (${minute})`;
   } else if (e.type === "red" || e.type === "second_yellow") {
     title = `\u{1F7E5} <b>\u0423\u0414\u0410\u041B\u0415\u041D\u0418\u0415! ${hName} ${score} ${aName}</b> (${minute})`;
@@ -971,15 +987,25 @@ function tgEvent(f: any, e: any) {
   } else if (e.type === "sub") {
     title = `\u{1F501} <b>\u0417\u0410\u041C\u0415\u041D\u0410: ${hName} ${score} ${aName}</b> (${minute})`;
   } else if (e.type === "halftime") {
+    f._tgHalftimeSeen = htSeen + 1;
     title = `\u23F8 <b>\u041F\u0435\u0440\u0435\u0440\u044B\u0432: ${hName} ${score} ${aName}</b>`;
   } else if (e.type === "kickoff") {
-    const kMin = typeof e.min === "number" ? e.min : 0;
-    const kLabel = kMin >= 90
-      ? "Дополнительное время началось!"
-      : kMin >= 45
-        ? "Второй тайм начался!"
-        : "Матч начался!";
-    const kScore = kMin >= 45 ? score : (e.score ? score : "0:0");
+    let kLabel = "Матч начался!";
+    if (effPeriod >= 4) {
+      kLabel = "2-й тайм дополнительного времени начался!";
+    } else if (effPeriod === 3) {
+      kLabel = "1-й тайм дополнительного времени начался!";
+    } else if (effPeriod === 2) {
+      kLabel = "Второй тайм начался!";
+    } else if (effPeriod === 1 && kMin >= 45) {
+      kLabel = "Игра возобновилась!";
+    } else if (!effPeriod) {
+      if (kMin >= 105) kLabel = "2-й тайм дополнительного времени начался!";
+      else if (kMin >= 90) kLabel = "1-й тайм дополнительного времени начался!";
+      else if (kMin > 46) kLabel = "Второй тайм начался!";
+      else if (kMin >= 45) kLabel = "Игра возобновилась!";
+    }
+    const kScore = hasEventScore ? score : (effPeriod >= 2 || kMin >= 45 ? score : "0:0");
     const kMinute = minute || (kMin >= 45 ? `${kMin}'` : "1'");
     title = `▶️ <b>${kLabel} ${hName} ${kScore} ${aName}</b> (${kMinute})`;
   } else if (e.type === "fulltime") {
@@ -987,7 +1013,7 @@ function tgEvent(f: any, e: any) {
   } else {
     title = `${icon} <b>${hName} ${score} ${aName}</b> \xB7 <b>${minute}</b>`;
   }
-  const isMotKey = __srvCtx.getMatchOfTheTourInfo(f).isMatchOfTheTour && ["goal", "own_goal", "penalty", "red", "second_yellow", "kickoff", "halftime", "fulltime", "pen_shootout_start", "pen_shootout_goal"].includes(e.type);
+  const isMotKey = __srvCtx.getMatchOfTheTourInfo(f).isMatchOfTheTour && ["goal", "own_goal", "penalty", "pen_miss", "penalty_miss", "red", "second_yellow", "kickoff", "halftime", "fulltime", "pen_shootout_start", "pen_shootout_goal"].includes(e.type);
   const motEvTag = isMotKey ? "⭐ <i>Матч тура</i>\n" : "";
   const personTag = e.person ? `\n👔 <b>${__srvCtx.esc(e.person)}</b> (${e.role === "head" ? "главный тренер" : "тренерский штаб"})` : "";
   const benchTag = e.benchCard ? `\n💺 <i>Со скамейки запасных</i>` : "";
@@ -1019,6 +1045,9 @@ function buildMatchInterviewTgMessages(f: any, m: any, stage: "preMatch" | "half
   if (stage === "preMatch") {
     const pre = iv.preMatch;
     if (!pre) return [];
+    if (typeof __srvCtx.ensureDistinctPreMatchSides === "function") {
+      __srvCtx.ensureDistinctPreMatchSides(pre);
+    }
     const blocks: string[] = [];
     for (const side of ["home", "away"] as const) {
       const item = pre[side];
