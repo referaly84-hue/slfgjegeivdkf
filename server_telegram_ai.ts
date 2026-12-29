@@ -973,7 +973,15 @@ function tgEvent(f: any, e: any) {
   } else if (e.type === "halftime") {
     title = `\u23F8 <b>\u041F\u0435\u0440\u0435\u0440\u044B\u0432: ${hName} ${score} ${aName}</b>`;
   } else if (e.type === "kickoff") {
-    title = `\u25B6\uFE0F <b>\u041C\u0430\u0442\u0447 \u043D\u0430\u0447\u0430\u043B\u0441\u044F! ${hName} 0:0 ${aName}</b> (${minute || "1'"})`;
+    const kMin = typeof e.min === "number" ? e.min : 0;
+    const kLabel = kMin >= 90
+      ? "Дополнительное время началось!"
+      : kMin >= 45
+        ? "Второй тайм начался!"
+        : "Матч начался!";
+    const kScore = kMin >= 45 ? score : (e.score ? score : "0:0");
+    const kMinute = minute || (kMin >= 45 ? `${kMin}'` : "1'");
+    title = `▶️ <b>${kLabel} ${hName} ${kScore} ${aName}</b> (${kMinute})`;
   } else if (e.type === "fulltime") {
     title = `\u{1F3C1} <b>\u041C\u0430\u0442\u0447 \u043E\u043A\u043E\u043D\u0447\u0435\u043D: ${hName} ${score} ${aName}</b>`;
   } else {
@@ -1049,6 +1057,9 @@ function buildMatchInterviewTgMessages(f: any, m: any, stage: "preMatch" | "half
     const post = iv.postMatch;
     const blocks: string[] = [];
     if (post) {
+      if (typeof __srvCtx.ensureDistinctPostMatchSides === "function") {
+        __srvCtx.ensureDistinctPostMatchSides(post);
+      }
       for (const side of ["home", "away"] as const) {
         const item = post[side];
         const body = fmtTgQa(item, 4);
@@ -1072,7 +1083,8 @@ function buildMatchInterviewTgMessages(f: any, m: any, stage: "preMatch" | "half
       const mPos = String(motm.pos || "").trim();
       const mTeam = String(motm.teamName || HName).trim();
       mLines.push(`⭐ <b>Лучший игрок матча — ${__srvCtx.esc(mName)}</b> (${mPos ? `${__srvCtx.esc(mPos)}, ` : ""}«${__srvCtx.esc(mTeam)}»)`);
-      if (motm.headline) mLines.push(`<b>«${__srvCtx.esc(String(motm.headline).trim())}»</b>`);
+      const mHeadline = __srvCtx.stripOuterQuotes(String(motm.headline || "")).trim();
+      if (mHeadline) mLines.push(`<b>«${__srvCtx.esc(mHeadline)}»</b>`);
       const mBody = fmtTgQa(motm, 4);
       if (mBody) mLines.push(mBody);
       blocks.push(mLines.join("\n"));

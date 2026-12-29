@@ -12,6 +12,7 @@ export function registerInterviewsAwardsModule(__srvCtx: any) {
     buildTeamOfMonth: { enumerable: true, configurable: true, get: () => buildTeamOfMonth },
     buildTeamOfRound: { enumerable: true, configurable: true, get: () => buildTeamOfRound },
     ensureDistinctHalftimeSides: { enumerable: true, configurable: true, get: () => ensureDistinctHalftimeSides },
+    ensureDistinctPostMatchSides: { enumerable: true, configurable: true, get: () => ensureDistinctPostMatchSides },
     ensureMonthAwardsWithAI: { enumerable: true, configurable: true, get: () => ensureMonthAwardsWithAI },
     ensureRoundAwardsWithAI: { enumerable: true, configurable: true, get: () => ensureRoundAwardsWithAI },
     formatAwardMonthLabelRu: { enumerable: true, configurable: true, get: () => formatAwardMonthLabelRu },
@@ -451,14 +452,17 @@ function ensureDistinctHalftimeSides(ht: any, fallbackHt?: any) {
   const nextAwayQa: InterviewQAItem[] = [];
   for (let i = 0; i < awayQa.length; i++) {
     const item = awayQa[i];
-    const collides = homeQa.some((h) => areQuestionsTooSimilar(h.question, item.question));
+    const collides = homeQa.some((h) =>
+      areQuestionsTooSimilar(h.question, item.question) ||
+      areQuestionsTooSimilar(h.answer, item.answer)
+    );
     if (!collides) {
       nextAwayQa.push(item);
       continue;
     }
     const replacement = fbAwayQa.find((cand) =>
-      !homeQa.some((h) => areQuestionsTooSimilar(h.question, cand.question)) &&
-      !nextAwayQa.some((prev) => areQuestionsTooSimilar(prev.question, cand.question))
+      !homeQa.some((h) => areQuestionsTooSimilar(h.question, cand.question) || areQuestionsTooSimilar(h.answer, cand.answer)) &&
+      !nextAwayQa.some((prev) => areQuestionsTooSimilar(prev.question, cand.question) || areQuestionsTooSimilar(prev.answer, cand.answer))
     );
     if (replacement) {
       nextAwayQa.push({ ...replacement });
@@ -473,6 +477,31 @@ function ensureDistinctHalftimeSides(ht: any, fallbackHt?: any) {
     if (nextAwayQa[0]?.answer) ht.away.quote = nextAwayQa[0].answer;
   }
   return ht;
+}
+
+function ensureDistinctPostMatchSides(post: any) {
+  if (!post?.home || !post?.away) return post;
+  const homeQa: InterviewQAItem[] = Array.isArray(post.home.qa) ? post.home.qa : [];
+  const awayQa: InterviewQAItem[] = Array.isArray(post.away.qa) ? post.away.qa : [];
+  if (!homeQa.length || !awayQa.length) return post;
+  const nextAwayQa: InterviewQAItem[] = [];
+  for (let i = 0; i < awayQa.length; i++) {
+    const item = awayQa[i];
+    const collides = homeQa.some((h) =>
+      areQuestionsTooSimilar(h.question, item.question) ||
+      areQuestionsTooSimilar(h.answer, item.answer)
+    );
+    if (!collides) {
+      nextAwayQa.push(item);
+    } else if (nextAwayQa.length === 0 && i === awayQa.length - 1) {
+      nextAwayQa.push(item);
+    }
+  }
+  if (nextAwayQa.length) {
+    post.away.qa = nextAwayQa;
+    if (nextAwayQa[0]?.answer) post.away.quote = nextAwayQa[0].answer;
+  }
+  return post;
 }
 
 function pickHalftimeInterviewPlayer(side: "home" | "away", f: any, ctx: any, events: any[]) {
@@ -690,11 +719,12 @@ async function generateMatchInterviewsWithAI(params: {
 3. ЖИВЫЕ, КОЛКИЕ И ЭМОЦИОНАЛЬНЫЕ ОТВЕТЫ (БЕЗ ШТАМПОВ ПРЕСС-СЛУЖБЫ):
    - СТРОГО ЗАПРЕЩЕНЫ штампы вроде «мы настраивались на тяжёлую борьбу», «ребята отдали все силы», «будем работать на тренировках», «главное — три очка и командный дух».
    - Даже на обычный вопрос спикер отвечает в своём характере: с живыми эмоциями, иронией, усталостью, самокритикой, встречной репликой или (на особенно провокационный вопрос при плохом исходе) коротким отказом. Без матерной брани.
-   - НИ ОДИН вопрос в рамках всего матча не должен повторяться или зеркалить другой блок!
+    - НИ ОДИН вопрос И НИ ОДИН ответ в рамках всего матча не должны повторяться или зеркалить другой блок (особенно у двух тренеров после матча — про VAR/судейство никогда не давай обоим одинаковый или перефразированный вопрос и ответ!).
+    - ГРАМОТНЫЙ РУССКИЙ ЯЗЫК И СКЛОНЕНИЕ НАЗВАНИЙ КЛУБОВ: обязательно склоняй названия клубов по падежам и согласуй род (правильно: «у «Ростова»», «позволили «Ростову»», ««Ростов» прижал», ««Динамо» сыграло»; ЗАПРЕЩЕНО: «у «Ростов»», ««Ростов» перебила»).
 4. ГЛАВНЫЕ ТРЕНЕРЫ ТОЛЬКО ДО И ПОСЛЕ МАТЧА:
    - ДО МАТЧА (preMatchHome, preMatchAway): ОБЯЗАТЕЛЬНО по 3–4 РАЗНЫХ вопроса и ответа каждому тренеру (состав и стартовый план, атмосфера/погода/выезд, стандарты/скамейка и, при случае, один колючий вопрос — БЕЗ предсказаний счёта и минут голов!).
-   - ПОСЛЕ МАТЧА (postMatchHome, postMatchAway): ОБЯЗАТЕЛЬНО по 3–4 РАЗНЫХ вопроса и характерных ответа каждому тренеру по итогам игры.
-5. В ПЕРЕРЫВЕ (halftimePlayerHome, halftimePlayerAway): интервью дают ТОЛЬКО 2 игрока — по одному от каждой команды (тренеров в перерыве НЕ интервьюируем!). ОБЯЗАТЕЛЬНО по 3–4 ПОЛНОСТЬЮ РАЗНЫХ вопроса и ответа строго по событиям 1-го тайма и счёту ${htH}:${htA} (игроки НЕ знают 2-й тайм!). КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО задавать обоим игрокам одинаковые, шаблонные или зеркальные вопросы!
+   - ПОСЛЕ МАТЧА (postMatchHome, postMatchAway): ОБЯЗАТЕЛЬНО по 3–4 РАЗНЫХ вопроса и характерных ответа каждому тренеру по итогам игры. Запрещено клонировать вопросы или ответы между тренером хозяев и тренером гостей!
+5. В ПЕРЕРЫВЕ (halftimePlayerHome, halftimePlayerAway): интервью дают ТОЛЬКО 2 игрока — по одному от каждой команды (тренеров в перерыве НЕ интервьюируем!). ОБЯЗАТЕЛЬНО по 3–4 ПОЛНОСТЬЮ РАЗНЫХ вопроса и ответа строго по событиям 1-го тайма и счёту ${htH}:${htA} (игроки НЕ знают 2-й тайм!). Приписывай каждый эпизод (фол, пенальти, карточку, сейв, гол) ТОЛЬКО тем игрокам, которые реально указаны в этом событии (в foul порядок: [нарушитель, пострадавший]) — НЕ спрашивай игрока про пенальти или ошибку, которую совершил другой партнёр! КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО задавать обоим игрокам одинаковые, шаблонные или зеркальные вопросы!
 6. ЛУЧШИЙ ИГРОК МАТЧА ПОСЛЕ МАТЧА (motmQa): ОБЯЗАТЕЛЬНО 3–4 РАЗНЫХ живых вопроса и эмоциональных ответа (вплоть до раздражения или отказа при тяжёлом поражении). СТРОГО ЗАПРЕЩЕНО спрашивать лучшего игрока о тактике, схемах или установках тренера, и игрок НЕ должен рассуждать о тактике!
 Отвечай строго одним JSON-объектом.`;
 
@@ -776,6 +806,7 @@ ${secondHalfEvLines.length ? secondHalfEvLines.join("\n") : "Второй тай
       ensureDistinctHalftimeSides(baseObj.halftime);
       applyQaPureAi(baseObj.postMatch.home, aiRes.postMatchHome, typeof aiRes.postMatchHome === "string" ? aiRes.postMatchHome : "", 4, onlyMiss);
       applyQaPureAi(baseObj.postMatch.away, aiRes.postMatchAway, typeof aiRes.postMatchAway === "string" ? aiRes.postMatchAway : "", 4, onlyMiss);
+      ensureDistinctPostMatchSides(baseObj.postMatch);
 
       if (baseObj.motm && (!onlyMiss || !baseObj.motm._isAi)) {
         const mh = stripOuterQuotes(String(aiRes.motmHeadline || "")).slice(0, 160).trim();
@@ -803,6 +834,7 @@ ${secondHalfEvLines.length ? secondHalfEvLines.join("\n") : "Второй тай
   }
   if (baseObj.source !== "ai") return null;
   ensureDistinctHalftimeSides(baseObj.halftime);
+  ensureDistinctPostMatchSides(baseObj.postMatch);
   return baseObj;
 }
 
@@ -973,6 +1005,7 @@ function assembleMatchInterviewsFromParts(params: {
   if (!hasPostHomeAi && !hasPostAwayAi) fallback.postMatch = null;
   if (fallback.motm && !hasMotmAi) fallback.motm = null;
   if (fallback.halftime) ensureDistinctHalftimeSides(fallback.halftime);
+  if (fallback.postMatch) ensureDistinctPostMatchSides(fallback.postMatch);
 
   return {
     interviews: fallback,
