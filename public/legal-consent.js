@@ -66,7 +66,7 @@
       '.vrpl-cookie-bar{',
         'position:fixed;left:16px;',
         'bottom:calc(16px + max(var(--mob-nav-h,0px), env(safe-area-inset-bottom,0px)));',
-        'z-index:9990;width:fit-content;max-width:calc(100vw - 32px);',
+        'z-index:48;width:fit-content;max-width:calc(100vw - 32px);',
         'background:rgba(251,253,251,.96);',
         '-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);',
         'color:#10261c;',
@@ -103,7 +103,7 @@
 
       /* Modal */
       '.vrpl-cmodal-bg{',
-        'position:fixed;inset:0;z-index:9995;',
+        'position:fixed;inset:0;z-index:1200;',
         'background:rgba(9,24,17,.46);',
         '-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);',
         'display:flex;align-items:center;justify-content:center;padding:16px;',

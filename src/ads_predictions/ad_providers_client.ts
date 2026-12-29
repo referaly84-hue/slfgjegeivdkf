@@ -392,7 +392,7 @@ function showAdLoadingBanner(label: string, onCancel: () => void): () => void {
   const box = document.createElement('div');
   box.id = 'rpl_ad_loading_bar';
   box.style.cssText =
-    'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#0d2f21;color:#fff;border:1px solid #2b7a53;box-shadow:0 10px 28px rgba(0,0,0,0.28);font:600 13px/1.3 Onest,system-ui,sans-serif;max-width:calc(100vw - 24px)';
+    'position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:1250;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#0d2f21;color:#fff;border:1px solid #2b7a53;box-shadow:0 10px 28px rgba(0,0,0,0.28);font:600 13px/1.3 Onest,system-ui,sans-serif;max-width:calc(100vw - 24px)';
   const spin = document.createElement('span');
   spin.style.cssText =
     'width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,0.28);border-top-color:#f0c419;flex-shrink:0;display:inline-block';
@@ -406,7 +406,7 @@ function showAdLoadingBanner(label: string, onCancel: () => void): () => void {
   btn.type = 'button';
   btn.textContent = 'Отмена';
   btn.style.cssText =
-    'margin-left:4px;padding:4px 9px;border-radius:7px;border:1px solid rgba(255,255,255,0.26);background:rgba(255,255,255,0.1);color:#fff;font:600 12px Onest,system-ui,sans-serif;cursor:pointer;flex-shrink:0';
+    'margin-left:4px;min-height:36px;padding:6px 12px;border-radius:7px;border:1px solid rgba(255,255,255,0.26);background:rgba(255,255,255,0.1);color:#fff;font:600 12.5px Onest,system-ui,sans-serif;cursor:pointer;flex-shrink:0';
   btn.onclick = () => onCancel();
   box.append(spin, txt, btn);
   document.body.appendChild(box);

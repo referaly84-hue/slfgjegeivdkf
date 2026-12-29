@@ -208,7 +208,7 @@ function ensureBonusStyles() {
       font-size:12.5px;
     }
     .mb-modal-backdrop{
-      position:fixed;inset:0;background:rgba(15,23,42,.56);z-index:9999;
+      position:fixed;inset:0;background:rgba(15,23,42,.56);z-index:1160;
       display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;
     }
     .mb-modal{

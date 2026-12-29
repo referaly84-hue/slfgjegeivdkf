@@ -436,7 +436,7 @@ async function pgClub(app: any) {
           ? `<span class="tag sm" style="${isExpired ? 'background:#fef2f2;color:#b91c1c;border-color:#fca5a5' : 'background:#e0f2fe;color:#0369a1;border-color:#7dd3fc'};font-weight:700">до ${__cliCtx.e(untilFormatted)}${isExpired ? ' (истекла)' : ''}</span>`
           : `<span class="tag sm" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1">срок не указан</span>`}
         ${cleanTerm ? `<span class="muted">(${__cliCtx.e(cleanTerm)})</span>` : ''}
-        ${isAdmin ? `<button type="button" class="btn alt sm" data-edit-loan="${p.id}" style="padding:1px 7px;font-size:11px;min-height:0;border-color:#7dd3fc;color:#0369a1;background:#fff" title="Изменить срок или условия аренды">✏️ Срок</button>` : ''}
+        ${isAdmin ? `<button type="button" class="btn alt sm" data-edit-loan="${p.id}" style="padding:4px 10px;font-size:12px;border-color:#7dd3fc;color:#0369a1;background:#fff" title="Изменить срок или условия аренды">✏️ Срок</button>` : ''}
       </div>${__cliCtx.formatClientLoanStatsHtml(p)}`;
     };
 
@@ -647,8 +647,8 @@ async function pgClub(app: any) {
                   <div class="row" style="gap:6px;align-items:center;flex-wrap:wrap">
                     <span class="tag sm" style="${untilTxt ? (isExp ? 'background:#fef2f2;color:#b91c1c;border-color:#fca5a5' : 'background:#e0f2fe;color:#0369a1;border-color:#7dd3fc') : 'background:#f1f5f9;color:#475569'};font-weight:700">🔄 ${__cliCtx.e(loanBadgeLabel)}${isExp ? ' (истекла)' : ''}</span>
                     ${(p.mandatoryBuyoutOnRplRetention || p.mandatoryBuyout) ? `<span class="tag sm" style="background:#fef3c7;color:#92400e">🛡️ Выкуп ${__cliCtx.e(p.buyoutFee || '€8.0M')}</span>` : ''}
-                    <button type="button" class="btn alt sm" data-player-stats="${__cliCtx.e(p.id)}" style="padding:2px 7px;font-size:11px;min-height:0">📊 Статистика</button>
-                    ${isAdmin ? `<button type="button" class="btn alt sm" data-edit-loan="${p.id}" style="padding:2px 7px;font-size:11px;min-height:0;border-color:#7dd3fc;color:#0369a1;background:#fff">✏️ Срок</button>` : ''}
+                    <button type="button" class="btn alt sm" data-player-stats="${__cliCtx.e(p.id)}" style="padding:4px 10px;font-size:12px">📊 Статистика</button>
+                    ${isAdmin ? `<button type="button" class="btn alt sm" data-edit-loan="${p.id}" style="padding:4px 10px;font-size:12px;border-color:#7dd3fc;color:#0369a1;background:#fff">✏️ Срок</button>` : ''}
                   </div>
                 </div>
                 ${__cliCtx.formatClientLoanStatsHtml(p, { scopeLabel: p.loanClubStats && p.loanClubStats.games > 0 ? `В ${p.loanedTo || 'аренде'}` : 'За сезон' })}
@@ -1054,7 +1054,7 @@ async function pgClub(app: any) {
                 <option value="MID" ${posF === 'MID' ? 'selected' : ''}>Полузащита</option>
                 <option value="ATT" ${posF === 'ATT' ? 'selected' : ''}>Нападающие</option>
               </select>
-              <button type="button" class="btn alt sm" data-fw-selall="${side}" style="padding:4px 8px;font-size:11.5px;min-height:0">${selectedCount === list.length && list.length ? 'Снять' : 'Выбрать все'}</button>
+              <button type="button" class="btn alt sm" data-fw-selall="${side}" style="padding:5px 10px;font-size:12px">${selectedCount === list.length && list.length ? 'Снять' : 'Выбрать все'}</button>
             </div>
           </div>
           <div class="fw-list" id="fw_list_${side}">

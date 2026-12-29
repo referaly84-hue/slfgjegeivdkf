@@ -609,7 +609,7 @@ function renderPredictionsContent(app: HTMLElement, data: any) {
                       <div style="font-size:11px;color:#b8d4c2">${e(it.matchLabel)} · ${e(it.marketTitle)}</div>
                       <div style="font-weight:700;font-size:13px;margin-top:1px">${e(it.label)} <span style="color:#f0c419">×${Number(it.odd).toFixed(2)}</span></div>
                     </div>
-                    <button type="button" data-cp-del="${idx}" title="Убрать пункт" style="background:none;border:0;color:#d1ded5;font-size:17px;line-height:1;cursor:pointer;padding:2px 4px">×</button>
+                    <button type="button" data-cp-del="${idx}" title="Убрать пункт" aria-label="Убрать пункт" style="background:none;border:0;color:#d1ded5;font-size:18px;line-height:1;cursor:pointer;min-width:36px;min-height:36px;padding:6px;margin:-4px -6px 0 0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">×</button>
                   </div>
                   <div class="pred-coupon-stake-row">
                     <div class="pred-coupon-qty">

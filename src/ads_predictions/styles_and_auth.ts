@@ -599,9 +599,10 @@ export function ensureExtStyles() {
       flex-wrap:wrap;
     }
     .pred-inline-input{
-      width:48px !important;
-      padding:5px 6px !important;
+      width:58px !important;
+      padding:6px 6px !important;
       text-align:center;
+      font-size:16px !important;
       font-variant-numeric:tabular-nums;
     }
     .pred-slip{
@@ -750,14 +751,14 @@ export function ensureExtStyles() {
     .pred-coupon-dock{
       position:fixed;
       right:18px;
-      bottom:16px;
+      bottom:calc(16px + env(safe-area-inset-bottom, 0px));
       width:min(430px, calc(100vw - 24px));
       background:#0d2f21;
       color:#ffffff;
       border-radius:14px;
       box-shadow:0 14px 36px rgba(9,32,22,0.38);
       border:1px solid rgba(255,255,255,0.14);
-      z-index:1200;
+      z-index:46;
       overflow:hidden;
     }
     .pred-coupon-head{
@@ -804,34 +805,36 @@ export function ensureExtStyles() {
     .pred-coupon-qty{
       display:flex;
       align-items:center;
-      gap:4px;
+      flex-wrap:wrap;
+      gap:6px;
     }
     .pred-coupon-qty button{
-      min-width:28px;
-      height:28px;
-      border-radius:6px;
+      min-width:36px;
+      height:36px;
+      border-radius:7px;
       border:1px solid rgba(255,255,255,0.22);
       background:rgba(255,255,255,0.12);
       color:#ffffff;
       font-weight:700;
-      font-size:12.5px;
+      font-size:13.5px;
       cursor:pointer;
-      padding:0 6px;
+      padding:0 8px;
     }
     .pred-coupon-qty button:hover{
       background:rgba(255,255,255,0.22);
     }
     .pred-coupon-qty input{
-      width:52px !important;
-      height:28px !important;
-      padding:2px 5px !important;
-      border-radius:6px !important;
+      width:60px !important;
+      height:36px !important;
+      min-height:36px !important;
+      padding:4px 6px !important;
+      border-radius:7px !important;
       border:1px solid rgba(255,255,255,0.28) !important;
       background:#ffffff !important;
       color:#0d2f21 !important;
       font-weight:700 !important;
       text-align:center !important;
-      font-size:13px !important;
+      font-size:16px !important;
     }
     .pred-coupon-foot{
       padding:10px 14px 12px;
@@ -883,7 +886,7 @@ export function ensureExtStyles() {
         width:auto;
       }
       .pred-coupon-body{ max-height:44dvh; }
-      .pred-coupon-qty input{ width:50px !important; height:32px !important; min-height:32px !important; font-size:14px !important; }
+      .pred-coupon-qty input{ width:60px !important; height:36px !important; min-height:36px !important; font-size:16px !important; }
       .mgram-task-row{ flex-wrap:wrap; }
       .adcab-subtabs{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
       .adcab-subtabs::-webkit-scrollbar{ display:none; }

@@ -2659,10 +2659,10 @@ function renderEuropeanTransferPanelHtml() {
           </div>
           <div class="eur-tr-presets">
             <span class="small muted" style="font-size:11.5px">Пресеты:</span>
-            <button type="button" class="btn alt sm" style="padding:3px 8px;font-size:11.5px;min-height:28px" data-set-target="#tr_condition" data-set-value="Сохранение прописки в РПЛ">В РПЛ</button>
-            <button type="button" class="btn alt sm" style="padding:3px 8px;font-size:11.5px;min-height:28px" data-set-target="#tr_condition" data-set-value="Выход в топ-4">Топ-4</button>
-            <button type="button" class="btn alt sm" style="padding:3px 8px;font-size:11.5px;min-height:28px" data-set-target="#tr_condition" data-set-value="Сыграно от 15 матчей">От 15 матчей</button>
-            <button type="button" class="btn alt sm" style="padding:3px 8px;font-size:11.5px;min-height:28px" data-set-target="#tr_condition" data-set-value="Безусловный выкуп">Безусловный</button>
+            <button type="button" class="btn alt sm" style="padding:5px 10px;font-size:12px" data-set-target="#tr_condition" data-set-value="Сохранение прописки в РПЛ">В РПЛ</button>
+            <button type="button" class="btn alt sm" style="padding:5px 10px;font-size:12px" data-set-target="#tr_condition" data-set-value="Выход в топ-4">Топ-4</button>
+            <button type="button" class="btn alt sm" style="padding:5px 10px;font-size:12px" data-set-target="#tr_condition" data-set-value="Сыграно от 15 матчей">От 15 матчей</button>
+            <button type="button" class="btn alt sm" style="padding:5px 10px;font-size:12px" data-set-target="#tr_condition" data-set-value="Безусловный выкуп">Безусловный</button>
           </div>
         </div>
       </div>
