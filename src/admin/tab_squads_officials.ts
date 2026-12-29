@@ -329,8 +329,7 @@ export async function renderAdminSquadsOfficialsTab(rt: AdminTabRuntime): Promis
             <input id="f_otherNationalTeam" value="${__cliCtx.e(p?.otherNationalTeam || '')}" placeholder="Например: Армения, Грузия, Сербия, Казахстан">
           </div>
         </div>
-        
-        <!-- Секция Дисквалификации -->
+
         <div class="panel" style="background:#fef2f2;border:1px solid #fecaca;margin:10px 0;padding:12px">
           <div class="row sp" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
             <h4 style="margin:0;color:#991b1b;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -380,7 +379,6 @@ export async function renderAdminSquadsOfficialsTab(rt: AdminTabRuntime): Promis
           </div>
         </div>
 
-        <!-- Секция Травмы -->
         <div class="panel" style="background:#fffbeb;border:1px solid #fde68a;margin:10px 0;padding:12px">
           <div class="row sp" style="margin-bottom:8px">
             <h4 style="margin:0;color:#92400e;display:flex;align-items:center;gap:6px">
@@ -418,7 +416,6 @@ export async function renderAdminSquadsOfficialsTab(rt: AdminTabRuntime): Promis
           </div>
         </div>
 
-        <!-- Секция Аренды -->
         <div class="panel" style="background:#f0f9ff;border:1px solid #bae6fd;margin:10px 0;padding:12px">
           <div class="row sp" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
             <h4 style="margin:0;color:#0369a1;display:flex;align-items:center;gap:6px">

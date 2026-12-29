@@ -1334,7 +1334,6 @@ function renderDrawWarmupStudio(app: any) {
 
   setHtml(app, `
   <div class="draw-warmup-wrap" id="draw_wrap">
-    <!-- Верхняя ТВ-панель -->
     <div class="draw-warmup-topbar">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <div class="draw-live-badge"><span class="draw-live-dot"></span>LIVE ЭФИР</div>
@@ -1365,7 +1364,6 @@ function renderDrawWarmupStudio(app: any) {
       </div>
     </div>
 
-    <!-- Виджет синхронизации с Telegram -->
     <div class="draw-tg-sync-bar" id="draw_tg_sync_bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <span style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;font-weight:800;font-size:11px;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:6px">
@@ -1378,18 +1376,14 @@ function renderDrawWarmupStudio(app: any) {
       </div>
     </div>
 
-    <!-- Переключатель турниров для админа -->
     ${(__cliCtx.S.me?.role === 'admin' || DRAW_CTX.data?.isAdmin) ? `
     <div class="tabs" style="padding:10px 18px 0;margin-bottom:0;background:#07100b;border-bottom:1px solid rgba(255,255,255,0.08)">
       <button class="${isRpl ? 'on' : ''}" data-tourn="cup_rpl" style="font-weight:700">🏆 Путь РПЛ</button>
       <button class="${!isRpl ? 'on' : ''}" data-tourn="cup_regions" style="font-weight:700">⚡ Путь Регионов</button>
     </div>` : ''}
 
-    <!-- Сетка студии пре-шоу -->
     <div class="draw-warmup-grid">
-      <!-- Основная зона студии: ведущие, тема и реплика -->
       <div class="draw-warmup-main">
-        <!-- Карточки спикеров в студии -->
         <div class="draw-warmup-hosts-row">
           ${hostsList.map((h: any) => {
             const isSpeaking = curItem.speaker.includes(h.name.split(' ')[0]);
@@ -1405,7 +1399,6 @@ function renderDrawWarmupStudio(app: any) {
           }).join('')}
         </div>
 
-        <!-- Статус ИИ-сценария 35 фраз -->
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25)">
           <div style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             ${DRAW_CTX.preshowLoading?.[DRAW_CTX.tourn]
@@ -1418,7 +1411,6 @@ function renderDrawWarmupStudio(app: any) {
           </button>
         </div>
 
-        <!-- Центральная реплика прямого эфира -->
         <div class="draw-warmup-speech-hero">
           <div class="draw-warmup-topic-tag">
             <span>🔥 ТЕМА: ${__cliCtx.e(curItem.topic)}</span>
@@ -1435,7 +1427,6 @@ function renderDrawWarmupStudio(app: any) {
           </div>
         </div>
 
-        <!-- Хроника реплик в студии -->
         <div>
           <div style="font-family:Unbounded,sans-serif;font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between">
             <span>Диалог студии ТВ (Реплика ${curIdx + 1} из ${dialogues.length} · 7 сек)</span>
@@ -1457,7 +1448,6 @@ function renderDrawWarmupStudio(app: any) {
         </div>
       </div>
 
-      <!-- Правая панель: Чат зрителей и ИИ-студия -->
       <div class="draw-chat-panel">
         <div>
           <div class="draw-chat-header">
@@ -1485,7 +1475,6 @@ function renderDrawWarmupStudio(app: any) {
           </div>
         </div>
 
-        <!-- Форма вопроса в эфир с ИИ-ответом экспертов -->
         <div class="draw-ai-ask-card">
           <div style="font-family:Unbounded,sans-serif;font-size:10.5px;font-weight:800;color:#f0c419;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between">
             <span>🎙️ ВОПРОС В СТУДИЮ (ИИ)</span>
@@ -1509,7 +1498,6 @@ function renderDrawWarmupStudio(app: any) {
       </div>
     </div>
 
-    <!-- Нижняя панель управления пре-шоу -->
     <div class="draw-controls-bar">
       <button class="draw-btn-step" id="btn_next_warmup" ${curIdx >= dialogues.length - 1 ? 'disabled' : ''}>
         🎙️ Следующая тема / реплика (${curIdx + 1}/${dialogues.length})
@@ -1529,7 +1517,6 @@ function renderDrawWarmupStudio(app: any) {
     </div>
   </div>
 
-  <!-- Корзины посева на пре-шоу -->
   ${renderPotsPreview(DRAW_CTX.tourn)}
   `);
 
@@ -1574,7 +1561,6 @@ function renderPotsPreview(tourn: any) {
     </div>
   </div>
 
-  <!-- Подробные досье всех 16 клубов РПЛ -->
   ${renderRplClubDossiers()}
   `;
 }
@@ -1615,13 +1601,11 @@ function renderRplClubDossiers() {
         </div>
       </div>
 
-      <!-- Живой поиск клуба -->
       <div style="min-width:240px">
         <input type="text" id="rpl_dossier_search" placeholder="🔍 Найти клуб (Спартак, Факел...)" style="width:100%;padding:7px 12px;font-size:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:6px;color:#fff" />
       </div>
     </div>
 
-    <!-- Фильтры по корзинам -->
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px">
       <button type="button" class="draw-pot-filter-btn active" data-pot="all" style="padding:6px 12px;font-size:11.5px;font-weight:700;border-radius:6px;cursor:pointer;background:#f0c419;color:#0d2f21;border:none">Все 16 клубов</button>
       <button type="button" class="draw-pot-filter-btn" data-pot="1" style="padding:6px 12px;font-size:11.5px;font-weight:700;border-radius:6px;cursor:pointer;background:rgba(255,255,255,0.08);color:#f8fafc;border:1px solid rgba(255,255,255,0.15)">Корзина 1 · Фавориты</button>
@@ -1630,7 +1614,6 @@ function renderRplClubDossiers() {
       <button type="button" class="draw-pot-filter-btn" data-pot="4" style="padding:6px 12px;font-size:11.5px;font-weight:700;border-radius:6px;cursor:pointer;background:rgba(255,255,255,0.08);color:#f8fafc;border:1px solid rgba(255,255,255,0.15)">Корзина 4 · Андердоги</button>
     </div>
 
-    <!-- Сетка карточек всех 16 клубов -->
     <div class="draw-rpl-dossiers-grid">
       ${list.map((d: any) => {
         const potColors: any = ({
@@ -1657,7 +1640,6 @@ function renderRplClubDossiers() {
             <b style="color:#cbd5e1">Главный тренер:</b> ${__cliCtx.e(d.coach)}
           </div>
 
-          <!-- Звезды -->
           <div style="margin-bottom:10px">
             <div style="font-size:11px;color:#94a3b8;font-weight:700;margin-bottom:4px;text-transform:uppercase">
               ⭐ Лидеры и звёзды:
@@ -1667,36 +1649,30 @@ function renderRplClubDossiers() {
             </div>
           </div>
 
-          <!-- Тактический профиль -->
           <div class="draw-dossier-section">
             <div class="draw-dossier-section-title">⚙️ Тактика и схема</div>
             <div class="draw-dossier-text">${__cliCtx.e(d.tactics)}</div>
           </div>
 
-          <!-- Сильные стороны -->
           <div class="draw-dossier-section">
             <div class="draw-dossier-section-title" style="color:#4ade80">💪 Сильные стороны</div>
             <div class="draw-dossier-text">${__cliCtx.e(d.strengths)}</div>
           </div>
 
-          <!-- Уязвимости -->
           <div class="draw-dossier-section">
             <div class="draw-dossier-section-title" style="color:#f87171">⚠️ Уязвимости</div>
             <div class="draw-dossier-text">${__cliCtx.e(d.weaknesses)}</div>
           </div>
 
-          <!-- Амбиции в Кубке -->
           <div class="draw-dossier-section">
             <div class="draw-dossier-section-title" style="color:#f0c419">🏆 Кубковые амбиции</div>
             <div class="draw-dossier-text">${__cliCtx.e(d.cupGoal)}</div>
           </div>
 
-          <!-- Цитата эксперта студии -->
           <div class="draw-dossier-quote">
             ${__cliCtx.e(d.studioQuote)}
           </div>
 
-          <!-- Кнопка вопроса ИИ -->
           <button type="button" class="btn-ask-ai-club" data-team="${__cliCtx.e(d.name)}" data-pot="${d.pot}" style="width:100%;margin-top:10px;padding:7px 10px;background:rgba(240,196,25,0.12);color:#f0c419;border:1px solid rgba(240,196,25,0.3);border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
             <span>❓</span>
             <span>Спросить ИИ-экспертов о клубе</span>
@@ -1902,7 +1878,6 @@ function renderDrawLotteryStage(app: any) {
 
   setHtml(app, `
   <div class="draw-broadcast-wrap" id="draw_wrap">
-    <!-- Верхняя панель трансляции (Broadcast Header) -->
     <div class="draw-topbar">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <div class="draw-live-badge"><span class="draw-live-dot"></span>LIVE ЭФИР</div>
@@ -1938,7 +1913,6 @@ function renderDrawLotteryStage(app: any) {
       </div>
     </div>
 
-    <!-- Виджет синхронизации с Telegram -->
     <div class="draw-tg-sync-bar" id="draw_tg_sync_bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <span style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;font-weight:800;font-size:11px;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:6px">
@@ -1951,16 +1925,13 @@ function renderDrawLotteryStage(app: any) {
       </div>
     </div>
 
-    <!-- Вкладки переключения турниров (для админа) -->
     ${(__cliCtx.S.me?.role === 'admin' || DRAW_CTX.data?.isAdmin) ? `
     <div class="tabs" style="padding:10px 18px 0;margin-bottom:0;background:#0c1711;border-bottom:1px solid rgba(255,255,255,0.08)">
       <button class="${isRpl ? 'on' : ''}" data-tourn="cup_rpl" style="font-weight:700">🏆 Путь РПЛ (4 группы)</button>
       <button class="${!isRpl ? 'on' : ''}" data-tourn="cup_regions" style="font-weight:700">⚡ Путь Регионов (Медиаклубы vs 2-я лига)</button>
     </div>` : ''}
 
-    <!-- Главная сетка ТВ-студии -->
     <div class="draw-studio-grid">
-      <!-- Левая колонка: Ведущие и комментарии -->
       <div class="draw-desk-panel">
         <div class="draw-hosts-card">
           <div class="draw-host-row">
@@ -1988,7 +1959,6 @@ function renderDrawLotteryStage(app: any) {
           </div>
         </div>
 
-        <!-- Корзины посева (Pots status) -->
         <div style="margin-top:auto">
           <div style="font-family:Unbounded,sans-serif;font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:6px;text-transform:uppercase">
             Статус корзин (Осталось шаров: ${totalBallsLeft})
@@ -2002,9 +1972,7 @@ function renderDrawLotteryStage(app: any) {
         </div>
       </div>
 
-      <!-- Центральная сцена: Лототрон с шарами и показ капсулы -->
       <div class="draw-center-stage" id="stage_center">
-        <!-- Стеклянный лототрон -->
         <div class="draw-lottery-bowl" id="lottery_bowl" title="Лототрон с шарами">
           <div class="draw-bowl-reflection"></div>
           <div class="draw-balls-container" id="balls_container">
@@ -2012,13 +1980,11 @@ function renderDrawLotteryStage(app: any) {
           </div>
         </div>
 
-        <!-- Центральный спотлайт раскрытого шара -->
         <div class="draw-reveal-spotlight" id="reveal_spotlight">
           ${renderCurrentRevealCard(DRAW_CTX.currentBall)}
         </div>
       </div>
 
-      <!-- Правая колонка: Чат зрителей и реакции -->
       <div class="draw-chat-panel" id="chat_panel">
         <div>
           <div class="draw-chat-header">
@@ -2046,7 +2012,6 @@ function renderDrawLotteryStage(app: any) {
           </div>
         </div>
 
-        <!-- Вопрос ИИ в прямой эфир во время жеребьёвки -->
         <div class="draw-ai-ask-card" style="margin-top:10px;padding:8px 10px">
           <div style="font-family:Unbounded,sans-serif;font-size:10.5px;font-weight:800;color:#f0c419;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between">
             <span>🎙️ СПРОСИТЬ ЭКСПЕРТА (ИИ)</span>
@@ -2069,7 +2034,6 @@ function renderDrawLotteryStage(app: any) {
       </div>
     </div>
 
-    <!-- Нижняя панель управления эфиром -->
     <div class="draw-controls-bar">
       <button class="draw-btn-step" id="btn_draw_ball" ${DRAW_CTX.step >= DRAW_CTX.maxSteps ? 'disabled' : ''}>
         🎱 Достать следующий шар (${DRAW_CTX.step + 1}/${DRAW_CTX.maxSteps})
@@ -2105,10 +2069,8 @@ function renderDrawLotteryStage(app: any) {
     </div>
   </div>
 
-  <!-- Результаты: Группы или Пары матчей -->
   ${isRpl ? renderRplGroupsView() : renderRegionsPairsView()}
 
-  <!-- История комментариев церемонии -->
   ${DRAW_CTX.history.length ? `
   <div class="panel" style="margin-top:20px">
     <div class="row sp" style="margin-bottom:12px">
@@ -2893,7 +2855,6 @@ function renderDrawPostStudio(app: any) {
     </div>
   </div>
 
-  <!-- Итоговые группы или пары прямо под студией -->
   ${isRpl ? renderRplGroupsView() : renderRegionsPairsView()}
   `);
 

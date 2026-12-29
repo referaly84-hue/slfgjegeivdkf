@@ -1164,7 +1164,6 @@ async function boot() {
     }
     return;
   }
-  // Session lives in HttpOnly cookie (vrpl_tok) + in-memory S.tok only; remove any legacy localStorage token.
   S.tok = '';
   try {
     localStorage.removeItem('tok');
@@ -2567,7 +2566,6 @@ function renderEuropeanTransferPanelHtml() {
         </div>
       </div>
 
-      <!-- Ввод одного игрока -->
       <div id="tr_single_wrap" style="margin-top:8px">
         <div class="eur-tr-grid">
           <div class="eur-tr-field eur-tr-span-name">
@@ -2667,7 +2665,6 @@ function renderEuropeanTransferPanelHtml() {
         </div>
       </div>
 
-      <!-- Ввод списка игроков -->
       <div id="tr_batch_wrap" style="display:none;margin-top:10px">
         <p class="muted small" style="margin:0 0 8px">
           Введите список игроков (каждый с новой строки). Формат: <code>ФИО, Позиция, Возраст, Страна, Клуб, Сумма, Тип сделки, Sell-on</code>. Сумму можно писать в млн (<code>1M</code> или <code>€1.5M</code>) или в евро (<code>1 000 000</code>). Можно указать условие выкупа (например: <code>условие: выход в еврокубки</code>).

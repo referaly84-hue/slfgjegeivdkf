@@ -101,7 +101,6 @@
       '.vrpl-cbtn-secondary{background:#eff4f0;color:#10261c;border-color:#d4dfd7}',
       '.vrpl-cbtn-secondary:hover{background:#e3ece5;border-color:#c2d2c7}',
 
-      /* Modal */
       '.vrpl-cmodal-bg{',
         'position:fixed;inset:0;z-index:1200;',
         'background:rgba(9,24,17,.46);',
@@ -143,7 +142,6 @@
       '.vrpl-copt-desc{display:block;font-size:12.5px;line-height:1.45;color:#52675b;margin-top:3px}',
       '.vrpl-copt-always{font:500 12px/1.3 Onest,system-ui,sans-serif;color:#1b5c3f;white-space:nowrap;padding-top:2px;flex-shrink:0}',
 
-      /* Custom toggle switch */
       '.vrpl-switch{position:relative;display:inline-block;width:40px;height:24px;flex-shrink:0;margin-top:1px;cursor:pointer}',
       '.vrpl-switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}',
       '.vrpl-switch-track{',
@@ -165,7 +163,6 @@
       '.vrpl-clinks a:hover{color:#0d2f21;text-decoration:underline;text-underline-offset:2px}',
       '.vrpl-cmodal-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}',
 
-      /* Responsive mobile compact bar */
       '@media(max-width:720px){',
         '.vrpl-cookie-bar{',
           'left:12px;right:12px;margin:0 auto;',

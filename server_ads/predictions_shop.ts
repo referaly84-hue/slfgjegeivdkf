@@ -23,7 +23,6 @@ export interface ShopItemDef {
   priceCoins: number;
   icon: string;
   requiresClub?: boolean;
-  /** Value for frames/titles/badges rendered on leaderboard and hero */
   cosmeticText?: string;
   duplicateCoins?: number;
 }
@@ -87,7 +86,6 @@ export const RARITY_LABELS_RU: Record<ShopRarity, string> = {
 };
 
 export const SHOP_ITEMS: ShopItemDef[] = [
-  // Consumables & boosters
   {
     id: 'wheel_ticket',
     name: 'Билет на Колесо',
@@ -135,7 +133,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     requiresClub: true,
   },
 
-  // Avatar frames
   {
     id: 'frame_emerald',
     name: 'Изумрудное поле',
@@ -181,7 +178,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     duplicateCoins: 38,
   },
 
-  // Titles
   {
     id: 'title_scout',
     name: 'Скаут тура',
@@ -227,7 +223,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     duplicateCoins: 40,
   },
 
-  // Badges next to display name
   {
     id: 'badge_ball',
     name: 'Золотой мяч',

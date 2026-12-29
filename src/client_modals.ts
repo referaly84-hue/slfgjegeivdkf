@@ -1232,7 +1232,6 @@ window.openMatchScheduleModal = async function(fixtureOrId: any, onSaved: any) {
         🛠️ <b>Администраторское изменение отдельного матча</b>. Вы можете настроить как игровое время футбольного календаря, так и реальное время онлайн-трансляции (по МСК).
       </p>
 
-      <!-- Блок игрового времени -->
       <div style="background:var(--soft);padding:12px 14px;border-radius:8px;border:1px solid var(--line);margin-bottom:12px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
           <h4 style="margin:0;font-size:14px;color:var(--deep);display:flex;align-items:center;gap:6px">
@@ -1256,7 +1255,6 @@ window.openMatchScheduleModal = async function(fixtureOrId: any, onSaved: any) {
         </div>
       </div>
 
-      <!-- Блок реального времени -->
       <div style="background:#fefce8;padding:12px 14px;border-radius:8px;border:1px solid #fde047;margin-bottom:12px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
           <h4 style="margin:0;font-size:14px;color:#854d0e;display:flex;align-items:center;gap:6px">
@@ -1282,7 +1280,6 @@ window.openMatchScheduleModal = async function(fixtureOrId: any, onSaved: any) {
 
       <div id="sched_modal_conflict" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 12px;border-radius:8px;font-size:12px;line-height:1.4;margin-bottom:12px"></div>
 
-      <!-- Блок стадиона и нейтрального поля -->
       <div style="background:var(--soft);padding:10px 14px;border-radius:8px;border:1px solid var(--line);margin-bottom:12px">
         <div class="row" style="gap:10px;align-items:flex-end">
           <div style="flex:1">
@@ -1298,7 +1295,6 @@ window.openMatchScheduleModal = async function(fixtureOrId: any, onSaved: any) {
         </div>
       </div>
 
-      <!-- Статус переноса матча -->
       <div style="background:#fffbeb;padding:10px 14px;border-radius:8px;border:1px solid #fde68a;margin-bottom:12px">
         <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;user-select:none">
           <input id="sched_modal_postponed" type="checkbox" ${f.postponed ? 'checked' : ''} style="margin-top:2px;width:auto">
@@ -1311,7 +1307,6 @@ window.openMatchScheduleModal = async function(fixtureOrId: any, onSaved: any) {
         </label>
       </div>
 
-      <!-- Снятие всех ограничений на один матч -->
       <div style="background:#ecfeff;padding:10px 14px;border-radius:8px;border:1px solid #67e8f9;margin-bottom:14px">
         <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;user-select:none">
           <input id="sched_modal_no_restrictions" type="checkbox" ${f.noRestrictions ? 'checked' : ''} style="margin-top:2px;width:auto">

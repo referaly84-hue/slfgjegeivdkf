@@ -72,7 +72,6 @@ function ensureStyles() {
   if (STYLES_INJECTED) return;
   STYLES_INJECTED = true;
   ensureStyleTag("aw_wr_styles_v2", `
-  /* ───── АДМИН: СТАТИСТИКА ПЛАТФОРМЫ ───── */
   .aw-wrap{display:flex;flex-direction:column;gap:14px;min-width:0;max-width:100%}
   .aw-head{
     display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -131,7 +130,6 @@ function ensureStyles() {
   .aw-meta-line{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--ink)}
   .aw-meta-sep{color:var(--muted)}
 
-  /* Админ: управление запуском Итогов */
   .aw-ctrl-banner{
     display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
     border-radius:12px;padding:16px 18px;border:1px solid var(--line);background:var(--panel);
@@ -162,7 +160,6 @@ function ensureStyles() {
   .aw-switch.off{background:#1b5c3f;color:#fff}
   .aw-switch.on{background:#dc2626;color:#fff}
 
-  /* ───── ПОЛЬЗОВАТЕЛЬ: КИНЕМАТОГРАФИЧЕСКИЕ «ИТОГИ» (WRAPPED STORIES) ───── */
   .wr-page{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px;width:100%;min-width:0}
   .wr-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .wr-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
@@ -262,7 +259,6 @@ function ensureStyles() {
   .wr-metric .v{font:800 24px Unbounded,sans-serif;color:#fff;margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.15}
   .wr-metric .v.acc{color:var(--wr-accent,#f0c419)}
 
-  /* W/D/L Form Strip */
   .wr-form{display:flex;gap:5px;flex-wrap:wrap}
   .wr-form-dot{
     width:28px;height:28px;border-radius:7px;font-size:11.5px;font-weight:800;
@@ -272,13 +268,11 @@ function ensureStyles() {
   .wr-form-dot.D{background:#e2e8f0}
   .wr-form-dot.L{background:#f87171;color:#fff}
 
-  /* Home vs Away split bar */
   .wr-split{display:flex;flex-direction:column;gap:7px}
   .wr-split-bar{height:8px;border-radius:99px;background:rgba(255,255,255,0.14);display:flex;overflow:hidden}
   .wr-split-bar>i{display:block;height:100%;background:var(--wr-accent,#f0c419)}
   .wr-split-bar>b{display:block;height:100%;background:rgba(255,255,255,0.42)}
 
-  /* Monthly chart */
   .wr-mbars{display:flex;align-items:flex-end;gap:6px;height:150px;padding:12px 2px 6px;border-bottom:1px solid rgba(255,255,255,0.2)}
   .wr-mcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
   .wr-mfill{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:rgba(255,255,255,0.34);min-height:3px;transition:transform .4s cubic-bezier(0.16,1,0.3,1)}
@@ -286,7 +280,6 @@ function ensureStyles() {
   .wr-mval{font-size:10.5px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
   .wr-mlbl{font-size:10px;color:rgba(220,235,226,0.78);white-space:nowrap}
 
-  /* Clean leaderboard rows (zero pills, hairline dividers) */
   .wr-list{display:flex;flex-direction:column}
   .wr-row{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -297,13 +290,11 @@ function ensureStyles() {
   .wr-row-name{flex:1;min-width:0;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wr-row-val{font:700 14px Unbounded,sans-serif;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-  /* Achievements list */
   .wr-medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .wr-medal{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)}
   .wr-medal-t{font-size:13px;font-weight:700;color:#fff}
   .wr-medal-d{font-size:11.5px;color:rgba(220,235,226,0.8);margin-top:2px}
 
-  /* Ring */
   .wr-ring{
     width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     position:relative;flex-shrink:0;
@@ -311,7 +302,6 @@ function ensureStyles() {
   .wr-ring::after{content:"";position:absolute;inset:12px;border-radius:50%;background:rgba(8,22,16,0.92)}
   .wr-ring span{position:relative;z-index:2;font:800 24px Unbounded,sans-serif;color:var(--wr-accent,#f0c419);font-variant-numeric:tabular-nums}
 
-  /* Interactive Reveal Card */
   .wr-reveal-box{
     position:relative;border-radius:18px;padding:24px 20px;text-align:center;cursor:pointer;
     background:rgba(255,255,255,0.09);border:1.5px dashed rgba(255,255,255,0.38);
@@ -326,7 +316,6 @@ function ensureStyles() {
   }
   @keyframes wrPop{0%{transform:scale(0.94);opacity:.6}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
 
-  /* Tap zones & bottom controls */
   .wr-tap{position:absolute;top:64px;bottom:76px;width:24%;z-index:4;cursor:pointer}
   .wr-tap.l{left:0}
   .wr-tap.r{right:0}
@@ -344,7 +333,6 @@ function ensureStyles() {
   .wr-share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
   .wr-share-row button{flex:1 1 150px}
 
-  /* Desktop right rail (editorial chapters + admin preview controls) */
   .wr-rail{display:flex;flex-direction:column;gap:16px;min-width:0}
   .wr-rail-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
   .wr-rail-title{font:800 16px Unbounded,sans-serif;color:var(--deep);margin:0 0 12px}
@@ -370,7 +358,6 @@ function ensureStyles() {
   .wr-insights li{padding-bottom:9px;border-bottom:1px solid var(--line)}
   .wr-insights li:last-child{border-bottom:none;padding-bottom:0}
 
-  /* Hidden teaser screen */
   .wr-teaser{
     position:relative;max-width:680px;margin:20px auto;border-radius:22px;overflow:hidden;min-height:420px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;

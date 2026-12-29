@@ -41,7 +41,6 @@ export function resolveHttpErrorStatus(err: unknown): number {
 }
 
 export function wrapAsyncHandler<T extends Function>(fn: T): T {
-  // Never wrap 4-argument Express error middleware: (err, req, res, next)
   if (typeof fn !== "function" || fn.length >= 4) return fn;
   if ((fn as any)[ASYNC_WRAPPED]) return fn;
 
@@ -105,12 +104,6 @@ function patchRouteInstance(route: any): any {
   return route;
 }
 
-/**
- * Patches an Express 4 application instance so rejected Promises and async throws
- * inside route handlers (`app.get/post/...`, `app.use`, `app.route(...)`) are always
- * forwarded to Express error middleware instead of hanging requests or triggering
- * process-level unhandledRejection.
- */
 export function enableExpressAsyncErrors<T extends Express>(app: T): T {
   if (!app || (app as any)[APP_PATCHED]) return app;
   Object.defineProperty(app, APP_PATCHED, { value: true });
@@ -119,7 +112,6 @@ export function enableExpressAsyncErrors<T extends Express>(app: T): T {
     const orig = (app as any)[method];
     if (typeof orig !== "function") continue;
     (app as any)[method] = function (this: any, ...args: unknown[]) {
-      // Preserve Express's `app.get('settingName')` overload.
       if (method === "get" && args.length === 1 && typeof args[0] === "string") {
         return orig.apply(this, args);
       }

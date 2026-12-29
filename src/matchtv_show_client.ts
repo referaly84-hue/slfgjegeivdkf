@@ -34,7 +34,6 @@ function ensureMatchTvStyles() {
       gap: 24px;
     }
 
-    /* ─── Hub Header ─── */
     .tv-hub-head {
       display: flex;
       align-items: flex-end;
@@ -91,7 +90,6 @@ function ensureMatchTvStyles() {
       border-color: var(--green);
     }
 
-    /* ─── Hub: 3 Latest Episode Cards ─── */
     .tv-section-heading {
       font: 700 17px/1.3 Unbounded, sans-serif;
       color: var(--deep);
@@ -179,7 +177,6 @@ function ensureMatchTvStyles() {
       gap: 6px;
     }
 
-    /* ─── Portraits ─── */
     .tv-portrait-wrap {
       position: relative;
       width: 48px;
@@ -222,7 +219,6 @@ function ensureMatchTvStyles() {
       font: 700 12px Unbounded, sans-serif;
     }
 
-    /* ─── Hub: Studio Experts Roster ─── */
     .tv-roster-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -266,7 +262,6 @@ function ensureMatchTvStyles() {
       font-variant-numeric: tabular-nums;
     }
 
-    /* ─── Report Reader View (Opened Only on Click) ─── */
     .tv-report-nav {
       display: flex;
       align-items: center;
@@ -356,7 +351,6 @@ function ensureMatchTvStyles() {
       font-weight: 700;
     }
 
-    /* ─── Spacious Broadsheet Reading Canvas ─── */
     .tv-broadsheet {
       max-width: 840px;
       width: 100%;
@@ -514,7 +508,6 @@ function ensureMatchTvStyles() {
       flex-wrap: wrap;
     }
 
-    /* ─── Predictions & Round Summary Panels ─── */
     .tv-cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -532,7 +525,6 @@ function ensureMatchTvStyles() {
       padding: 18px 20px;
     }
 
-    /* ─── Lightbox Poster Modal ─── */
     .tv-lightbox {
       position: fixed;
       inset: 0;
@@ -561,7 +553,6 @@ function ensureMatchTvStyles() {
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    /* ─── Admin TV Studio Tab ─── */
     .tv-admin-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
@@ -577,7 +568,6 @@ function ensureMatchTvStyles() {
       align-items: flex-start;
     }
 
-    /* ─── Expert Portrait Edit Modal ─── */
     .tv-expert-modal-bg {
       position: fixed;
       inset: 0;

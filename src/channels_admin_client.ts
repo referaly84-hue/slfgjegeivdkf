@@ -485,7 +485,6 @@ async function renderAdminChannelsTab(ab: HTMLElement, _ov: any, onRefreshAdmin:
         </div>
 
         <div class="chn-studio-split">
-          <!-- Левая колонка: Настройки выбранного канала -->
           <div class="chn-panel">
             <div class="chn-panel-head">
               <div>
@@ -555,7 +554,6 @@ async function renderAdminChannelsTab(ab: HTMLElement, _ov: any, onRefreshAdmin:
             </div>
           </div>
 
-          <!-- Правая колонка: Студия графики, превью поста и ручная публикация -->
           <div class="chn-panel">
             <div class="chn-panel-head">
               <div>
@@ -635,7 +633,6 @@ async function renderAdminChannelsTab(ab: HTMLElement, _ov: any, onRefreshAdmin:
           </div>
         </div>
 
-        <!-- Секция 00:01 МСК очереди -->
         <div class="chn-panel">
           <div class="chn-panel-head">
             <div>
@@ -668,7 +665,6 @@ async function renderAdminChannelsTab(ab: HTMLElement, _ov: any, onRefreshAdmin:
           </div>
         </div>
 
-        <!-- Статус итогов завершённых туров (Сборная тура + Таблица) -->
         ${(data.completedRoundsStatus || []).length ? `
         <div class="chn-panel">
           <div class="chn-panel-head">
@@ -710,7 +706,6 @@ async function renderAdminChannelsTab(ab: HTMLElement, _ov: any, onRefreshAdmin:
           </div>
         </div>` : ""}
 
-        <!-- Журнал отправок -->
         <div class="chn-panel">
           <div class="chn-panel-head">
             <div>

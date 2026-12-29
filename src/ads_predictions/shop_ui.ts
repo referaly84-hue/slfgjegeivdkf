@@ -697,7 +697,6 @@ function renderShopInside(host: HTMLElement, shop: any, cb: ShopTabCallbacks) {
         : renderCollectionSection()}
   `);
 
-  // Timer for free daily spin countdown
   if (SHOP_TIMER) clearInterval(SHOP_TIMER);
   if (!w.freeSpinReady && w.freeSpinReadyAt) {
     SHOP_TIMER = setInterval(() => {
@@ -774,13 +773,10 @@ function renderShopInside(host: HTMLElement, shop: any, cb: ShopTabCallbacks) {
       const slice = 360 / n;
       const segIdx = Number(res.segmentIndex || 0);
 
-      // Sector center is initially at segIdx * slice + slice/2 clockwise from top (12 o'clock).
-      // To bring that center to the top pointer (0 deg), final rotation mod 360 must be:
       const targetMod = (360 - (segIdx * slice + slice / 2) + 360) % 360;
       const curMod = ((WHEEL_CURRENT_DEG % 360) + 360) % 360;
       const deltaToTarget = (targetMod - curMod + 360) % 360;
       const extraTurns = 5 * 360;
-      // Add slight natural jitter within the winning sector (±25% of slice width)
       const jitter = (Math.random() - 0.5) * (slice * 0.45);
       const startDeg = WHEEL_CURRENT_DEG;
       const endDeg = startDeg + extraTurns + deltaToTarget + jitter;

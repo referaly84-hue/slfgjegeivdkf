@@ -999,21 +999,14 @@ function paintMatch() {
                   </pattern>
                 </defs>
                 <rect width="340" height="240" fill="url(#pitchStripes)"/>
-                <!-- Goal net projection at top -->
                 <rect x="151.7" y="13" width="36.6" height="9" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"/>
-                <!-- Outer touchlines & goal line -->
                 <rect x="12" y="22" width="316" height="210" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.6"/>
-                <!-- 18-yard penalty area -->
                 <rect x="76.3" y="22" width="187.4" height="66" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.5"/>
-                <!-- 6-yard goal area -->
                 <rect x="127.5" y="22" width="85" height="22" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.4"/>
-                <!-- Penalty spot & arc -->
                 <circle cx="170" cy="66.1" r="2.2" fill="rgba(255,255,255,0.85)"/>
                 <path d="M 140.5 88 A 36 36 0 0 0 199.5 88" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.4"/>
-                <!-- Corner arcs -->
                 <path d="M 12 29 A 7 7 0 0 0 19 22" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
                 <path d="M 321 22 A 7 7 0 0 0 328 29" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
-                <!-- Halfway center circle arc at bottom -->
                 <path d="M 134 232 A 36 36 0 0 1 206 232" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
                 ${pitchMarkersSvg}
               </svg>
@@ -1043,26 +1036,20 @@ function paintMatch() {
                   </pattern>
                 </defs>
                 <rect width="360" height="160" fill="url(#goalSkyGrad)"/>
-                <!-- Grass below goal line -->
                 <rect y="160" width="360" height="38" fill="#166534"/>
                 <line x1="0" y1="160" x2="360" y2="160" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
-                <!-- Outer miss guide text -->
                 <text x="180" y="21" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,0.38)" font-weight="700">ВЫШЕ ВОРОТ</text>
                 <text x="31" y="106" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,0.32)" font-weight="700">МИМО</text>
                 <text x="329" y="106" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,0.32)" font-weight="700">МИМО</text>
-                <!-- Goal net interior (X=64.8..295.2, Y=46.8..159.9) -->
                 <rect x="64.8" y="46.8" width="230.4" height="113.1" fill="url(#goalNetMesh)"/>
-                <!-- 3x3 internal zone guides -->
                 <line x1="141.6" y1="46.8" x2="141.6" y2="159.9" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3" stroke-width="1"/>
                 <line x1="218.4" y1="46.8" x2="218.4" y2="159.9" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3" stroke-width="1"/>
                 <line x1="64.8" y1="84.5" x2="295.2" y2="84.5" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3" stroke-width="1"/>
                 <line x1="64.8" y1="122.2" x2="295.2" y2="122.2" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3" stroke-width="1"/>
-                <!-- Subtle goalkeeper silhouette in goal center -->
                 <g opacity="0.16" fill="#cbd5e1">
                   <circle cx="180" cy="108" r="8"/>
                   <path d="M 164 120 Q 180 115 196 120 L 204 134 L 195 137 L 190 129 L 190 158 L 182 158 L 180 142 L 178 158 L 170 158 L 170 129 L 165 137 L 156 134 Z"/>
                 </g>
-                <!-- Crisp white frame: left post, crossbar, right post -->
                 <path d="M 64.8 160 L 64.8 46.8 L 295.2 46.8 L 295.2 160" fill="none" stroke="#f8fafc" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
                 ${goalMarkersSvg}
               </svg>

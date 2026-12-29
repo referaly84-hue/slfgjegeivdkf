@@ -4,7 +4,6 @@ export function ensureShopStyles() {
   const st = document.createElement('style');
   st.id = 'rpl_pred_shop_styles';
   st.textContent = `
-    /* Shop shared rarity colors */
     .pshop-wrap{
       display:flex;
       flex-direction:column;
@@ -12,7 +11,6 @@ export function ensureShopStyles() {
       margin-top:4px;
     }
 
-    /* Avatar cosmetic frames (used in hero, shop preview, leaderboard) */
     .vrpl-ava-frame{
       position:relative;
       display:inline-flex;
@@ -46,7 +44,6 @@ export function ensureShopStyles() {
       display:flex;
     }
 
-    /* Banner */
     .pshop-banner{
       position:relative;
       border-radius:14px;
@@ -118,7 +115,6 @@ export function ensureShopStyles() {
     }
     .pshop-mute-btn:hover{background:rgba(255,255,255,0.18);}
 
-    /* Internal sub-navigation */
     .pshop-subnav{
       display:flex;
       align-items:center;
@@ -154,7 +150,6 @@ export function ensureShopStyles() {
       box-shadow:0 2px 8px rgba(13,47,33,0.18);
     }
 
-    /* Main Arena Grid: Wheel + Chests */
     .pshop-arena-grid{
       display:grid;
       grid-template-columns:minmax(0, 410px) minmax(0, 1fr);
@@ -165,7 +160,6 @@ export function ensureShopStyles() {
       .pshop-arena-grid{grid-template-columns:1fr;}
     }
 
-    /* Wheel Card */
     .pshop-wheel-card{
       background:linear-gradient(165deg,#0b281c 0%,#123d2b 100%);
       border:1px solid #225e42;
@@ -286,7 +280,6 @@ export function ensureShopStyles() {
       box-shadow:0 6px 22px rgba(52,211,153,0.34);
     }
 
-    /* Pity meter */
     .pshop-pity{
       display:flex;
       flex-direction:column;
@@ -327,7 +320,6 @@ export function ensureShopStyles() {
       background:linear-gradient(90deg,#d97706,#fde047);
     }
 
-    /* Odds details */
     .pshop-odds-details{
       font-size:12px;
       color:#c4dacb;
@@ -363,7 +355,6 @@ export function ensureShopStyles() {
       padding:2px 0;
     }
 
-    /* Chests grid */
     .pshop-chests-panel{
       display:flex;
       flex-direction:column;
@@ -479,7 +470,6 @@ export function ensureShopStyles() {
     .pshop-chest-x3-btn:hover:not(:disabled){background:rgba(240,196,25,0.16);}
     .pshop-chest-x3-btn:disabled{opacity:.42;cursor:not-allowed;}
 
-    /* Direct items grid */
     .pshop-section-title{
       font:700 16px Unbounded,sans-serif;
       color:#0d2f21;
@@ -585,7 +575,6 @@ export function ensureShopStyles() {
       border:1px solid #86efac;
     }
 
-    /* Recent drops list */
     .pshop-drops-row{
       display:grid;
       grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
@@ -611,13 +600,11 @@ export function ensureShopStyles() {
     .rarity-epic{color:#9333ea;}
     .rarity-legendary{color:#b45309;}
 
-    /* Dark rarity labels inside dark cards */
     .pshop-dark .rarity-common{color:#cbd5e1;}
     .pshop-dark .rarity-rare{color:#7dd3fc;}
     .pshop-dark .rarity-epic{color:#e9d5ff;}
     .pshop-dark .rarity-legendary{color:#fde047;}
 
-    /* Cinematic Reveal Stage Modal */
     .pshop-stage-wrap{
       position:relative;
       overflow:hidden;

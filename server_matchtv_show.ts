@@ -4004,26 +4004,20 @@ ${JSON.stringify(spec5.contextObj)}
     </linearGradient>
   </defs>
 
-  <!-- Базовый глубокий градиент -->
   <rect width="1200" height="675" fill="url(#bg)"/>
 
-  <!-- Живописный арт стадиона / ночной студии -->
   ${bgArtworkUri ? `<image href="${bgArtworkUri}" x="0" y="0" width="1200" height="675" preserveAspectRatio="xMidYMid slice"/>` : ""}
 
-  <!-- Атмосферная broadcast-вуаль для идеального контраста текста -->
   <rect width="1200" height="675" fill="url(#scrimV)"/>
   <rect width="1200" height="675" fill="url(#scrimH)"/>
 
-  <!-- Динамичные диагональные лучи телеэфира и контур поля -->
   <polygon points="790,0 1200,0 1200,320 640,0" fill="url(#streakGlow)"/>
   <polygon points="940,0 1010,0 740,675 670,675" fill="${th.accentSecondary}" opacity="0.06"/>
   <circle cx="1010" cy="240" r="170" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
   <circle cx="1010" cy="240" r="8" fill="${th.accentSecondary}" opacity="0.28"/>
 
-  <!-- Верхняя яркая световая линия -->
   <rect x="0" y="0" width="1200" height="7" fill="url(#accentBar)"/>
 
-  <!-- Бродкаст-плашка канала + номер выпуска -->
   <rect x="60" y="30" width="240" height="36" rx="7" fill="url(#accentBar)"/>
   <text x="180" y="53" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" font-family="Liberation Sans">ТВ · АФИША ПРОГРАММЫ</text>
 
@@ -4032,7 +4026,6 @@ ${JSON.stringify(spec5.contextObj)}
 
   <text x="1140" y="53" text-anchor="end" fill="#f8fafc" font-size="15.5" font-weight="700" font-family="Liberation Sans">ВЫПУСК №${episode.episodeNumber} · ${ctx.esc(episode.dateLabelRu)}</text>
 
-  <!-- Заголовок шоу с объёмной тенью -->
   <text x="60" y="98" fill="${th.accentSecondary}" font-size="13.5" font-weight="800" font-family="Liberation Sans">${ctx.esc(clampText(stripPosterSpoilers(th.tagline), 74))}</text>
   <text x="62" y="150" fill="#000000" fill-opacity="0.55" font-size="46" font-weight="800" font-family="Liberation Sans">${ctx.esc(brandUpper)}</text>
   <text x="60" y="147" fill="#ffffff" font-size="46" font-weight="800" font-family="Liberation Sans">${ctx.esc(brandUpper)}</text>
@@ -4044,17 +4037,14 @@ ${JSON.stringify(spec5.contextObj)}
 
   ${castChips}
 
-  <!-- Левая секция: пары тура -->
   <text x="60" y="349" fill="#fde047" font-size="13.5" font-weight="800" font-family="Liberation Sans">${isForecastOnly ? "МАТЧИ В ПРОГНОЗЕ" : "МАТЧИ ТУРА В РАЗБОРЕ"} (${isForecastOnly ? sourcePairs.length : (episode.focusedRound?.playedCount || matchPairs.length)})</text>
   ${matchAnnouncementCards || `<rect x="60" y="368" width="530" height="44" rx="10" fill="rgba(8,14,28,0.84)" stroke="rgba(255,255,255,0.16)"/><text x="80" y="395" fill="#e2e8f0" font-size="14" font-weight="600" font-family="Liberation Sans">${isForecastOnly ? "Предматчевый анализ пар и прогнозы экспертов на ближайший тур" : "Большой разбор всех игр, ярких эпизодов и раскладов тура"}</text>`}
   ${extraPairsNote}
 
-  <!-- Правая секция: стеклянная карточка программы -->
   <rect x="610" y="330" width="532" height="244" rx="12" fill="rgba(6,10,22,0.80)" stroke="${th.accentPrimary}" stroke-opacity="0.45" stroke-width="1.3"/>
   <text x="626" y="355" fill="#ffffff" font-size="13.5" font-weight="800" font-family="Liberation Sans">В ПРОГРАММЕ ВЫПУСКА · ${episode.acts.length || 5} РАЗДЕЛОВ</text>
   ${agendaRows}
 
-  <!-- Нижний эфирный баннер -->
   <rect x="60" y="590" width="1080" height="54" rx="11" fill="rgba(6,10,22,0.92)" stroke="url(#accentBar)" stroke-width="1.5"/>
   <rect x="60" y="590" width="8" height="54" rx="4" fill="${th.accentPrimary}"/>
   <text x="86" y="623" fill="#ffffff" font-size="16" font-weight="700" font-family="Liberation Sans">${isForecastOnly ? "БОЛЬШОЙ ПРЕДМАТЧЕВЫЙ РАЗБОР · ПРОГНОЗЫ ЭКСПЕРТОВ И РАСКЛАДЫ ТУРА" : "ПОЛНЫЙ РАЗБОР ТУРА · КЛЮЧЕВЫЕ МОМЕНТЫ И ПРОГНОЗЫ ЭКСПЕРТОВ БЕЗ СПОЙЛЕРОВ"}</text>

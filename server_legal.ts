@@ -83,10 +83,6 @@ export function getLegalRequestCounts(list: any[]) {
   };
 }
 
-/**
- * Keeps every open 152-FZ request intact and only trims the oldest closed
- * entries (done/rejected) beyond MAX_CLOSED_LEGAL_REQUESTS.
- */
 export function pruneLegalRequests(list: any[]): any[] {
   if (!Array.isArray(list)) return [];
   const next: any[] = [];
@@ -537,7 +533,6 @@ export function registerLegalRoutes(h: LegalRouteHelpers): void {
     });
   }
 
-  // --- /legal : Правовой центр и доверие ---
   app.get("/legal", (req: Request, res: Response) => {
     const baseUrl = resolveSiteUrl(req);
     const html = renderStaticPage(req, {
@@ -678,7 +673,6 @@ export function registerLegalRoutes(h: LegalRouteHelpers): void {
     res.status(200).send(html);
   });
 
-  // --- /privacy : Политика конфиденциальности (152-ФЗ) ---
   app.get("/privacy", (req: Request, res: Response) => {
     const baseUrl = resolveSiteUrl(req);
     const html = renderStaticPage(req, {
@@ -915,7 +909,6 @@ export function registerLegalRoutes(h: LegalRouteHelpers): void {
     res.status(200).send(html);
   });
 
-  // --- /terms : Пользовательское соглашение ---
   app.get("/terms", (req: Request, res: Response) => {
     const baseUrl = resolveSiteUrl(req);
     const html = renderStaticPage(req, {
@@ -1003,7 +996,6 @@ export function registerLegalRoutes(h: LegalRouteHelpers): void {
     res.status(200).send(html);
   });
 
-  // --- /offer : Публичная оферта ---
   app.get("/offer", (req: Request, res: Response) => {
     const baseUrl = resolveSiteUrl(req);
     const html = renderStaticPage(req, {
@@ -1079,7 +1071,6 @@ export function registerLegalRoutes(h: LegalRouteHelpers): void {
     res.status(200).send(html);
   });
 
-  // --- /cookies : Политика Cookie и локального хранилища ---
   app.get("/cookies", (req: Request, res: Response) => {
     const baseUrl = resolveSiteUrl(req);
     const html = renderStaticPage(req, {

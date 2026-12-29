@@ -13,12 +13,6 @@ export interface CoordinatedFileWriter {
   waitForIdle: () => Promise<void>;
 }
 
-/**
- * Coordinates asynchronous and synchronous atomic writes to a single JSON file.
- * Every write uses its own unique temp file and a shared generation counter so
- * concurrent async flush and sync saveNow(true) cannot race on the same .tmp path
- * (ENOENT) or let a stale async write overwrite a newer synchronous snapshot.
- */
 export function createCoordinatedFileWriter(
   targetFile: string,
   onError?: (e: any) => void
@@ -108,9 +102,6 @@ export function createCoordinatedFileWriter(
       try {
         fs3.writeFileSync(tmpFile, payload);
         fs3.renameSync(tmpFile, targetFile);
-        // If an async rename was already dispatched to the threadpool before
-        // this sync write, schedule one follow-up flush once it finishes so the
-        // newest state always wins on disk.
         if (renameInFlight && lastSerialize) {
           queued = true;
         }

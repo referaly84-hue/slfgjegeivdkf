@@ -126,7 +126,6 @@ function ensureStyles() {
     .fa-vote-btn:hover:not(:disabled){background:#144530}
     .fa-vote-btn:disabled{opacity:.55;cursor:not-allowed}
 
-    /* Friends leaderboard */
     .fa-fr-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
     .fa-code-box{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #cbd5e1;border-radius:9px;padding:6px 10px;font-weight:800;font-family:monospace;font-size:14px;color:#0d2f21}
     .fa-fr-tbl{width:100%;border-collapse:collapse;font-size:13px}

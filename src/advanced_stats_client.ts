@@ -183,7 +183,6 @@ async function renderAnalyticsTab(host: HTMLElement, comp: string, helpers: AdvS
 
     setHtml(host, `
   <div class="adv-stack">
-    <!-- Таблица ожидаемых очков (xPTS) / Обычная таблица -->
     <div class="panel">
       <div class="adv-sec-head">
         <div>
@@ -276,7 +275,6 @@ async function renderAnalyticsTab(host: HTMLElement, comp: string, helpers: AdvS
       </div>` : `<div class="empty">Нет завершённых матчей для расчёта ожидаемых очков.</div>`}
     </div>
 
-    <!-- Пенальти: игроки и вратари (за сезон в выбранном турнире) -->
     <div class="adv-grid-2">
       <div class="panel" style="margin-bottom:0">
         <div class="adv-sec-head">
@@ -365,7 +363,6 @@ async function renderAnalyticsTab(host: HTMLElement, comp: string, helpers: AdvS
       </div>
     </div>
 
-    <!-- Вратари: Save% и сухая серия в минутах -->
     <div class="panel">
       <div class="adv-sec-head">
         <h3>🧤 Надёжность вратарей: % отбитых ударов и минуты без голов</h3>

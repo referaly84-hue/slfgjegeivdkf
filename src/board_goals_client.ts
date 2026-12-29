@@ -133,7 +133,6 @@ function ensureStyles() {
     .bg-reward.sym{color:#92400e;background:#fffbeb;border-color:#fde68a}
     .bg-detail{font-size:12px;color:var(--muted);line-height:1.35}
 
-    /* Admin table & pool */
     .bg-adm-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
     .bg-adm-pills{display:flex;gap:6px;flex-wrap:wrap}
     .bg-adm-pill{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:34px}
@@ -146,7 +145,6 @@ function ensureStyles() {
     .bg-pool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
     .bg-pool-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;display:flex;flex-direction:column;gap:3px}
 
-    /* Modal */
     .bg-modal-back{position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:1160;display:flex;align-items:center;justify-content:center;padding:14px}
     .bg-modal{background:#fff;border-radius:16px;width:100%;max-width:600px;max-height:90vh;max-height:90dvh;overflow-y:auto;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.3);display:flex;flex-direction:column;gap:12px}
     .bg-modal h3{margin:0;font:800 17px Unbounded,sans-serif;color:var(--ink)}

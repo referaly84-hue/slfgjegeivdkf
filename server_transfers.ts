@@ -13,10 +13,6 @@ export interface TeamBudgetChangeMeta {
   allowZero?: boolean;
 }
 
-/**
- * Single authoritative helper for mutating a club's budget and appending a
- * consistent entry to db.budgetHistory so balance and ledger never drift.
- */
 export function applyTeamBudgetChange(
   db: any,
   team: any,

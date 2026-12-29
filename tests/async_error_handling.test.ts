@@ -9,7 +9,7 @@ async function withServer(
   run: (baseUrl: string, errors: any[]) => Promise<void>
 ) {
   const app = enableExpressAsyncErrors(express());
-  enableExpressAsyncErrors(app); // verify idempotency
+  enableExpressAsyncErrors(app);
   const caught: any[] = [];
   const unhandled: unknown[] = [];
   const onUnhandled = (r: unknown) => unhandled.push(r);
@@ -17,7 +17,6 @@ async function withServer(
 
   setup(app);
 
-  // 4-arg error middleware must stay intact and not be wrapped
   const errMw = (err: any, _req: any, res: any, _next: any) => {
     caught.push(err);
     if (res.headersSent) return;

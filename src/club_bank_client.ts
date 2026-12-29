@@ -572,7 +572,6 @@ async function renderClubBalanceTab(
 
   setHtml(cb, `
     <div class="cbk-wrap">
-      <!-- TOP BAR -->
       <div class="cbk-topbar">
         <div class="cbk-topbar-left">
           <div class="cbk-club-mark">
@@ -600,7 +599,6 @@ async function renderClubBalanceTab(
         </div>
       </div>
 
-      <!-- HERO 2-COL -->
       <div class="cbk-hero-grid">
         <div class="cbk-card-shell">
           <div class="cbk-plastic" style="background:${theme.cardBg};color:${theme.cardText}">
@@ -739,7 +737,6 @@ async function renderClubBalanceTab(
         </div>
       </div>
 
-      <!-- SUB-NAV -->
       <div class="cbk-subtabs" role="tablist">
         <button type="button" data-subtab="overview" class="${UI_STATE.subTab === "overview" ? "on" : ""}">Обзор и операции</button>
         <button type="button" data-subtab="analytics" class="${UI_STATE.subTab === "analytics" ? "on" : ""}">Аналитика потока</button>
@@ -747,7 +744,6 @@ async function renderClubBalanceTab(
         <button type="button" data-subtab="limits" class="${UI_STATE.subTab === "limits" ? "on" : ""}">Лимиты и здоровье</button>
       </div>
 
-      <!-- SUBTAB CONTENT -->
       ${UI_STATE.subTab === "overview" ? renderOverviewHtml() : ""}
       ${UI_STATE.subTab === "analytics" ? renderAnalyticsHtml() : ""}
       ${UI_STATE.subTab === "goals" ? renderGoalsHtml() : ""}
@@ -858,7 +854,6 @@ async function renderClubBalanceTab(
         </div>
       </div>
 
-      <!-- TRANSACTION FEED -->
       <div class="cbk-box">
         <div class="cbk-box-head">
           <div>

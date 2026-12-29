@@ -183,7 +183,6 @@ function ensureStadiumActStyles() {
     }
     .sa-textarea:focus{outline:none;border-color:#0d2f21;box-shadow:0 0 0 2px rgba(13,47,33,.08)}
 
-    /* Reworked Club Stadium Workspace (.stx-*) */
     .stx-wrap{display:flex;flex-direction:column;gap:14px}
     .stx-num{font-variant-numeric:tabular-nums}
     .stx-arena-hdr{
@@ -1490,28 +1489,23 @@ function renderStadiumBowlSvg(opts: {
           </clipPath>
         ` : ""}
       </defs>
-      <!-- Outer bowl -->
       <rect x="4" y="4" width="312" height="124" rx="28" fill="#eff4f0" stroke="#cdd9d0" stroke-width="1.5"/>
 
       ${isZeroAway ? `
-        <!-- 100% Home Bowl (0% away quota) -->
         <rect x="10" y="10" width="300" height="112" rx="22" fill="#2f7d55"/>
         ${passWidth > 0 ? `<rect x="44" y="10" width="${passWidth}" height="20" rx="4" fill="#f0c419"/>` : ""}
       ` : isNeutral || isWideAway ? `
-        <!-- Split Bowl (Neutral 50/50 or Large Friendly Quota) -->
         <path d="M 32 10 H ${eastSplitX - 2} V 122 H 32 A 22 22 0 0 1 10 100 V 32 A 22 22 0 0 1 32 10 Z" fill="#2f7d55"/>
         ${passWidth > 0 ? `<rect x="28" y="10" width="${Math.min(passWidth, eastSplitX - 36)}" height="20" rx="4" fill="#f0c419"/>` : ""}
         <path d="M ${eastSplitX + 2} 10 H 288 A 22 22 0 0 1 310 32 V 100 A 22 22 0 0 1 288 122 H ${eastSplitX + 2} Z" fill="${opts.isAwayRole ? "#93c5fd" : "#94a3b8"}"/>
         ${awayBoughtRatio > 0 ? `<rect x="${eastSplitX + 2}" y="${awayFillY}" width="${310 - eastSplitX - 2}" height="${awayFillH}" fill="#1d4ed8" clip-path="url(#${awayClipId})"/>` : ""}
       ` : `
-        <!-- Home Main Bowl + East Visitor Sector -->
         <rect x="10" y="10" width="248" height="112" rx="22" fill="#2f7d55"/>
         ${passWidth > 0 ? `<rect x="34" y="10" width="${passWidth}" height="20" rx="4" fill="#f0c419"/>` : ""}
         <path d="M 262 10 H 288 A 22 22 0 0 1 310 32 V 100 A 22 22 0 0 1 288 122 H 262 Z" fill="${opts.isAwayRole ? "#93c5fd" : "#94a3b8"}"/>
         ${awayBoughtRatio > 0 ? `<rect x="262" y="${awayFillY}" width="48" height="${awayFillH}" fill="#1d4ed8" clip-path="url(#${awayClipId})"/>` : ""}
       `}
 
-      <!-- Pitch -->
       <rect x="${pitchX}" y="32" width="214" height="68" rx="4" fill="#1b5c3f" stroke="#e9f2ea" stroke-width="1.5"/>
       <line x1="${pitchMidX}" y1="32" x2="${pitchMidX}" y2="100" stroke="#e9f2ea" stroke-width="1.2" opacity="0.85"/>
       <circle cx="${pitchMidX}" cy="66" r="14" fill="none" stroke="#e9f2ea" stroke-width="1.2" opacity="0.85"/>

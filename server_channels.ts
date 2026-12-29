@@ -954,13 +954,11 @@ export function createChannelsController(ctx: ChannelsServerContext) {
       <rect width="1200" height="860" fill="url(#abg)"/>
       <rect x="0" y="0" width="1200" height="6" fill="url(#abar)"/>
 
-      <!-- Header -->
       <rect x="48" y="30" width="280" height="34" rx="6" fill="url(#abar)"/>
       <text x="64" y="52" fill="#ffffff" font-family="'Noto Sans Display',sans-serif" font-weight="800" font-size="15">${svgEsc(meta.title)}</text>
       <text x="48" y="102" fill="#ffffff" font-family="'Noto Sans Display',sans-serif" font-weight="900" font-size="34">${svgEsc(title)}</text>
       <text x="1152" y="98" text-anchor="end" fill="#cbd5e1" font-family="'Noto Sans',sans-serif" font-weight="700" font-size="20">${svgEsc(subtitle)} · ${svgEsc(awardData?.formation || "4-3-3")}</text>
 
-      <!-- Pitch -->
       <rect x="48" y="128" width="748" height="684" rx="18" fill="url(#turf)" stroke="#34d399" stroke-opacity="0.35" stroke-width="2"/>
       <rect x="72" y="148" width="700" height="644" rx="6" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
       <line x1="72" y1="470" x2="772" y2="470" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
@@ -969,7 +967,6 @@ export function createChannelsController(ctx: ChannelsServerContext) {
       <rect x="262" y="686" width="320" height="106" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
       ${pitchNodes}
 
-      <!-- Studio Sidebar -->
       <rect x="822" y="128" width="330" height="330" rx="16" fill="#0f172a" stroke="#facc15" stroke-opacity="0.45" stroke-width="2"/>
       <text x="848" y="166" fill="#facc15" font-family="'Noto Sans Display',sans-serif" font-weight="800" font-size="15" letter-spacing="1">ЛУЧШИЙ ИГРОК</text>
       ${(() => {

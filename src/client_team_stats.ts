@@ -121,7 +121,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
         </div>
       </div>
 
-      <!-- Фильтры периода и турнира -->
       <div class="panel" style="padding:10px 16px;margin-bottom:14px">
         <div class="row sp" style="gap:12px;flex-wrap:wrap;align-items:center">
           <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
@@ -160,7 +159,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
         </div>
       </div>
 
-      <!-- Сводка команды (KPI Cards) -->
       ${ov.matches === 0 ? `
         <div class="panel" style="text-align:center;padding:32px 20px;margin-bottom:16px;background:#f8fafc;border:1px dashed var(--line)">
           <div style="font-size:32px;margin-bottom:8px">📊</div>
@@ -172,7 +170,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
         </div>
       ` : `
         <div class="ts-kpi-grid">
-          <!-- Карточка 1: Результаты и очки -->
           <div class="ts-kpi-card" style="border-top:4px solid #16a34a">
             <div class="ts-kpi-head">
               <span class="ts-kpi-label">Матчи и результат</span>
@@ -205,7 +202,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
             </div>
           </div>
 
-          <!-- Карточка 2: Атака и голы -->
           <div class="ts-kpi-card" style="border-top:4px solid #0284c7">
             <div class="ts-kpi-head">
               <span class="ts-kpi-label">Атака и голы</span>
@@ -239,7 +235,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
             </div>
           </div>
 
-          <!-- Карточка 3: Оборона и надежность -->
           <div class="ts-kpi-card" style="border-top:4px solid #ea580c">
             <div class="ts-kpi-head">
               <span class="ts-kpi-label">Оборона и надежность</span>
@@ -273,7 +268,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
             </div>
           </div>
 
-          <!-- Карточка 4: Дисциплина и владение -->
           <div class="ts-kpi-card" style="border-top:4px solid #7c3aed">
             <div class="ts-kpi-head">
               <span class="ts-kpi-label">Дисциплина и владение</span>
@@ -308,7 +302,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
           </div>
         </div>
 
-        <!-- Дома vs В гостях -->
         <div class="ts-split-row">
           <div class="ts-loc-card">
             <div class="ts-loc-title">
@@ -349,7 +342,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
           </div>
         </div>
 
-        <!-- Лидеры команды -->
         <div class="panel" style="margin-bottom:16px">
           <h3 style="margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:6px">
             <span>⭐</span>
@@ -401,7 +393,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
         </div>
       `}
 
-      <!-- Последние матчи команды -->
       <div class="panel" id="ts_recent_matches_panel" style="margin-bottom:16px">
         <div class="row sp" style="margin-bottom:${__cliCtx.TEAM_STATS_STATE.recentMatchesOpen ? '10px' : '0'};flex-wrap:wrap;gap:8px;align-items:center">
           <div>
@@ -476,7 +467,6 @@ async function renderTeamStatsView(container: any, teamId: any, opts: any = {}) 
         ` : '<div class="empty">Завершённых матчей у команды пока нет.</div>') : ''}
       </div>
 
-      <!-- Подробная таблица статистики игроков -->
       <div class="panel">
         <div class="row sp" style="margin-bottom:12px;flex-wrap:wrap;gap:10px;align-items:center">
           <div>

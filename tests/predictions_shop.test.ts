@@ -52,7 +52,6 @@ describe("Predictions Coin Shop math & pity", () => {
     const wallet: any = { coins: 100 };
     const shop = ensureShopState(wallet);
 
-    // Force common roll (rng = 0 always hits first common segment)
     for (let i = 1; i < WHEEL_PITY_RARE_EVERY; i++) {
       const res = rollWheelReward(shop, () => 0);
       assert.equal(res.triggeredPity, null);
@@ -63,7 +62,6 @@ describe("Predictions Coin Shop math & pity", () => {
     assert.ok(rank[rareRes.segment.rarity] >= rank.rare);
     assert.equal(shop.wheelPityRare, 0);
 
-    // Advance directly to right before Epic pity
     shop.wheelPityEpic = WHEEL_PITY_EPIC_EVERY - 1;
     shop.wheelPityRare = 0;
     const epicRes = rollWheelReward(shop, () => 0);
@@ -146,13 +144,11 @@ describe("Predictions Coin Shop math & pity", () => {
     const settled = settlePredictionsForFixture(ctx, fixture);
     assert.equal(settled, 2);
 
-    // Base pts = round(2 * 2.0 * 1.5) = 6; +3 lucky = 9; *2 boostX2 = 18
     assert.equal(db.predictions[0].status, "won");
     assert.equal(db.predictions[0].pointsAwarded, 18);
     assert.equal(db.predictions[0].coinsWon, 4);
     assert.equal(db.predictionWallets.actor_win.coins, 14);
 
-    // Insured loss refunds 50% stake = 2 coins
     assert.equal(db.predictions[1].status, "lost");
     assert.equal(db.predictions[1].insuranceRefunded, 2);
     assert.equal(db.predictions[1].coinsWon, 2);
@@ -271,26 +267,21 @@ describe("Predictions Coin Shop HTTP routes", () => {
     currentTeamId = null;
     db.predictionWallets[ADMIN_KEY] = { coins: 200 };
 
-    // Buy emerald frame (15 coins)
     const buyFrame = await post("/api/predictions/shop/buy", { itemId: "frame_emerald" });
     assert.equal(buyFrame.status, 200);
     assert.equal(buyFrame.json.shop.equipped.frame, "emerald");
     assert.ok(buyFrame.json.shop.ownedCosmetics.includes("frame_emerald"));
 
-    // Duplicate purchase blocked
     const dupBuy = await post("/api/predictions/shop/buy", { itemId: "frame_emerald" });
     assert.equal(dupBuy.status, 400);
 
-    // Equipping unowned cosmetic blocked
     const badEq = await post("/api/predictions/shop/equip", { itemId: "frame_royal" });
     assert.equal(badEq.status, 400);
 
-    // Unequip frame works
     const uneq = await post("/api/predictions/shop/equip", { itemId: "", slot: "frame" });
     assert.equal(uneq.status, 200);
     assert.equal(uneq.json.shop.equipped.frame, "");
 
-    // Re-equip owned frame works
     const reEq = await post("/api/predictions/shop/equip", { itemId: "frame_emerald" });
     assert.equal(reEq.status, 200);
     assert.equal(reEq.json.shop.equipped.frame, "emerald");
@@ -329,7 +320,6 @@ describe("Predictions Coin Shop HTTP routes", () => {
     db.predictionWallets[ADMIN_KEY] = w;
     const shopState = ensureShopState(w);
     shopState.freeChests.bronze = 1;
-    // Mark all cosmetics owned so any cosmetic rolled converts to coins
     shopState.ownedCosmetics = [
       "frame_emerald",
       "frame_gold",
@@ -347,7 +337,7 @@ describe("Predictions Coin Shop HTTP routes", () => {
     const open3 = await post("/api/predictions/shop/open-chest", { tier: "bronze", count: 3 });
     assert.equal(open3.status, 200);
     assert.equal(open3.json.freeUsed, 1);
-    assert.equal(open3.json.totalCost, 16); // 2 paid bronze chests * 8
+    assert.equal(open3.json.totalCost, 16);
     assert.equal(open3.json.rewards.length, 3);
     assert.equal(shopState.freeChests.bronze, 0);
     for (const rw of open3.json.rewards) {
@@ -359,13 +349,11 @@ describe("Predictions Coin Shop HTTP routes", () => {
   });
 
   it("club_grant_25k requires a club actor and credits team budget + budgetHistory", async () => {
-    // Admin without teamId rejected
     currentRole = "admin";
     currentTeamId = null;
     const noClubBuy = await post("/api/predictions/shop/buy", { itemId: "club_grant_25k" });
     assert.equal(noClubBuy.status, 400);
 
-    // Admin managing club succeeds
     currentRole = "admin";
     currentTeamId = "t_zenit";
     const snap = (await (await fetch(`${baseUrl}/api/predictions/shop?teamId=t_zenit`)).json()) as any;

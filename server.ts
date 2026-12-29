@@ -965,7 +965,6 @@ app.use(async (req, res, next) => {
   const authTokInfo = readAuthTokenFromReq(req);
   let token = authTokInfo.token;
   if (authTokInfo.source === "cookie" && token && !isCookieCsrfAllowed(req)) {
-    // Reject cross-origin mutating requests relying solely on the HttpOnly session cookie.
     const isMutating = !["GET", "HEAD", "OPTIONS"].includes(String(req.method || "GET").toUpperCase());
     if (isMutating && req.path.startsWith("/api/")) {
       return res.status(403).json({ error: "Cross-origin cookie request blocked" });
