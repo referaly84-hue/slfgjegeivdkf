@@ -97,6 +97,296 @@ const CHECKLIST_ITEMS: ChecklistItem[] = [
   },
 ];
 
+interface ChapterChecklistConfig {
+  title: string;
+  subtitle: string;
+  items: ChecklistItem[];
+}
+
+const CHAPTER_CHECKLISTS: Record<GuideSectionKey, ChapterChecklistConfig> = {
+  start: {
+    title: 'Чек-лист первого дня',
+    subtitle: 'Отмечайте выполненные пункты — удобно ориентироваться при первом визите.',
+    items: CHECKLIST_ITEMS,
+  },
+  deadlines: {
+    title: 'Чек-лист второго дня',
+    subtitle: 'Пройдитесь по предматчевой подготовке, чтобы успеть ко всем дедлайнам и избежать техпоражения.',
+    items: [
+      {
+        id: 'd2_fixture_time',
+        role: 'all',
+        title: 'Проверьте реальное время старта ближайшего тура (МСК)',
+        desc: 'Сверьте режим «РЕАЛ» в расписании, чтобы знать точный момент блокировки составов и прогнозов.',
+        href: '/fixtures/rpl',
+        linkText: 'В расписание',
+      },
+      {
+        id: 'd2_away_estimate',
+        role: 'club',
+        title: 'Оформите смету выезда (10 блоков) за 1 час до матча',
+        desc: 'Выберите транспорт, отель, питание, медицину, резервный маршрут и проверьте чек-лист начальника команды.',
+        href: '/club',
+        linkText: 'Открыть выезды',
+      },
+      {
+        id: 'd2_lineup_ready',
+        role: 'club',
+        title: 'Выставьте 11 готовых игроков и 1 вратаря на схеме поля',
+        desc: 'Убедитесь, что в старте нет травмированных или дисквалифицированных игроков и выбраны роли.',
+        href: '/club',
+        linkText: 'К составу',
+      },
+      {
+        id: 'd2_speech_bonuses',
+        role: 'club',
+        title: 'Настройте речь тренера, тренировки и премиальные до −10 мин',
+        desc: 'Эти настройки влияют на настрой и готовность команды перед стартовым свистком.',
+        href: '/club',
+        linkText: 'В «Мой клуб»',
+      },
+      {
+        id: 'd2_lock_timer',
+        role: 'club',
+        title: 'Подтвердите заявку до закрытия дедлайна',
+        desc: 'Незаполненная или просроченная заявка приводит к техническому поражению 0:3.',
+        href: '/club',
+        linkText: 'Проверить заявку',
+      },
+    ],
+  },
+  club: {
+    title: 'Чек-лист третьего дня',
+    subtitle: 'Проверьте штаб, финансы в VLF Банке, атмосферу в команде и жизнь клуба вне поля.',
+    items: [
+      {
+        id: 'd3_staff_slots',
+        role: 'club',
+        title: 'Проверьте обязательные слоты тренерского штаба',
+        desc: 'Наймите недостающих специалистов и проверьте, что никто не оставляет критическую позицию пустой.',
+        href: '/club',
+        linkText: 'Открыть штаб',
+      },
+      {
+        id: 'd3_bank_overview',
+        role: 'club',
+        title: 'Загляните в VLF Банк: баланс, цели и лимиты',
+        desc: 'Распределите бюджет между трансферами, выездами, сборами и резервным сейфом.',
+        href: '/club',
+        linkText: 'В «Мой клуб»',
+      },
+      {
+        id: 'd3_morale_atmos',
+        role: 'club',
+        title: 'Оцените атмосферу, отношения и мораль игроков',
+        desc: 'Следите за фаворитами, недовольствами и внутренними событиями, чтобы не довести клуб до кризиса.',
+        href: '/club',
+        linkText: 'Открыть атмосферу',
+      },
+      {
+        id: 'd3_kdk_tickets',
+        role: 'club',
+        title: 'Проверьте КДК / Фэйр-плэй и продажи абонементов',
+        desc: 'Уточните наличие штрафов и посмотрите, какую долю домашних трибун закрывают владельцы абонементов.',
+        href: '/club',
+        linkText: 'Проверить клуб',
+      },
+      {
+        id: 'd3_community_act',
+        role: 'club',
+        title: 'Запланируйте выезд к обществу (до 1 акции на дату)',
+        desc: 'Искренние локальные инициативы повышают народный рейтинг клуба и посещаемость стадиона.',
+        href: '/club',
+        linkText: 'К обществу',
+      },
+    ],
+  },
+  fan: {
+    title: 'Чек-лист четвёртого дня',
+    subtitle: 'Изучите прогнозы, таблицы лидеров, стадионы, голосования и итоги сезона в Stories.',
+    items: [
+      {
+        id: 'd4_coupon_bet',
+        role: 'fan',
+        title: 'Соберите купон в «Прогноз на тур» (до −2 мин)',
+        desc: 'Комбинируйте рынки исходов, голов и точного счёта и следите за суммой монет в купоне.',
+        href: '/predictions',
+        linkText: 'К прогнозам',
+      },
+      {
+        id: 'd4_leaders_stats',
+        role: 'all',
+        title: 'Откройте «Статистику» и сравните лидеров турнира',
+        desc: 'Изучите бомбардиров, ассистентов, дуэты, джокеров и расширенные командные метрики.',
+        href: '/leaders',
+        linkText: 'Открыть лидеров',
+      },
+      {
+        id: 'd4_awards_vote',
+        role: 'all',
+        title: 'Проголосуйте в «Симпатиях» и откройте Зал славы',
+        desc: 'Поддержите номинантов сезона или предложите своего кандидата в зрительском голосовании.',
+        href: '/awards',
+        linkText: 'К симпатиям',
+      },
+      {
+        id: 'd4_stadiums_db',
+        role: 'all',
+        title: 'Посмотрите базу стадионов, газон и вместимость арен',
+        desc: 'Сравните домашние арены клубов и ближайшие матчи на каждой из них.',
+        href: '/stadiums',
+        linkText: 'В стадионы',
+      },
+      {
+        id: 'd4_wrapped_stories',
+        role: 'all',
+        title: 'Откройте «Итоги сезона» (Wrapped)',
+        desc: 'Полистайте интерактивные карточки Stories с главными цифрами и рекордами.',
+        href: '/wrapped',
+        linkText: 'Смотреть Wrapped',
+      },
+    ],
+  },
+  leagues: {
+    title: 'Чек-лист пятого дня',
+    subtitle: 'Разберитесь в пирамиде российских лиг, сетке Кубка, сборах и матчах сборной.',
+    items: [
+      {
+        id: 'd5_rpl_table',
+        role: 'all',
+        title: 'Изучите таблицу РПЛ и цветные зоны слева от клубов',
+        desc: 'Проверьте борьбу за титул, стыковые места и зону прямого вылета.',
+        href: '/table/rpl',
+        linkText: 'Таблица РПЛ',
+      },
+      {
+        id: 'd5_lower_leagues',
+        role: 'all',
+        title: 'Загляните в Первую лигу (ФНЛ)',
+        desc: 'Посмотрите претендентов на повышение и ротацию между дивизионами.',
+        href: '/table/fnl',
+        linkText: 'Первая лига',
+      },
+      {
+        id: 'd5_cup_bracket',
+        role: 'all',
+        title: 'Проверьте сетку Кубка России',
+        desc: 'Разберитесь, как команды проходят Путь РПЛ, Путь регионов и выходят в суперфинал.',
+        href: '/table/cup',
+        linkText: 'Сетка Кубка',
+      },
+      {
+        id: 'd5_tournaments',
+        role: 'all',
+        title: 'Откройте раздел сборов и товарищеских турниров',
+        desc: 'Посмотрите межсезонные сборы, форматы турниров и свободные окна в календаре.',
+        href: '/tournaments',
+        linkText: 'Сборы и турниры',
+      },
+      {
+        id: 'd5_national_team',
+        role: 'all',
+        title: 'Проверьте матчи и заявку сборной России',
+        desc: 'Посмотрите состав главной команды, U21 и даты ближайших международных пауз.',
+        href: '/national',
+        linkText: 'К сборной',
+      },
+    ],
+  },
+  faq: {
+    title: 'Чек-лист шестого дня',
+    subtitle: 'Закрепите ключевые правила и лайфхаки, чтобы спокойно играть весь сезон.',
+    items: [
+      {
+        id: 'd6_two_dates',
+        role: 'all',
+        title: 'Сверьте разницу между игровой датой и временем МСК',
+        desc: 'Переключайте «ИГРА / РЕАЛ», чтобы не путать день тура с датой реального запуска.',
+        href: '/fixtures/rpl',
+        linkText: 'В расписание',
+      },
+      {
+        id: 'd6_legion_rule',
+        role: 'club',
+        title: 'Уточните лимит 12+7 и правила переводов в дубль',
+        desc: 'Перед трансферами проверьте, сколько легионеров уже числится в заявке клуба.',
+        href: '/club',
+        linkText: 'В «Мой клуб»',
+      },
+      {
+        id: 'd6_drama_faq',
+        role: 'club',
+        title: 'Проверьте правила морали, травм и кризисных событий',
+        desc: 'Держите в запасе резервные варианты состава на случай дисквалификаций и переносов.',
+        href: '/club',
+        linkText: 'К разделу клуба',
+      },
+      {
+        id: 'd6_coins_rules',
+        role: 'fan',
+        title: 'Проверьте начисление монет и условия призов',
+        desc: 'Уточните, когда открывается приём ставок и как учитываются результаты тура.',
+        href: '/predictions',
+        linkText: 'К прогнозам',
+      },
+      {
+        id: 'd6_login_ready',
+        role: 'all',
+        title: 'Держите под рукой код клуба (если вы владелец)',
+        desc: 'Код формата XXXX-XXXX позволяет быстро вернуться в кабинет с любого устройства.',
+        href: '/login',
+        linkText: 'Страница входа',
+      },
+    ],
+  },
+};
+
+function renderDayChecklistPanel(
+  section: GuideSectionKey,
+  checks: Record<string, boolean>,
+  e: (s: any) => string
+): string {
+  const cfg = CHAPTER_CHECKLISTS[section];
+  const completedCount = cfg.items.filter((it) => Boolean(checks[it.id])).length;
+  const pct = cfg.items.length ? Math.round((completedCount / cfg.items.length) * 100) : 0;
+  return `
+      <div class="panel" data-guide-chk-panel="${section}">
+        <div class="row sp" style="gap:10px;align-items:center;margin-bottom:8px">
+          <div>
+            <h2 style="margin:0">${e(cfg.title)}</h2>
+            <p class="muted small" style="margin:4px 0 0">${e(cfg.subtitle)}</p>
+          </div>
+          <div class="guide-progress-readout">
+            Выполнено: <b id="guide_chk_progress_${section}">${completedCount} / ${cfg.items.length}</b>
+          </div>
+        </div>
+        <div class="g-progress-track" aria-hidden="true">
+          <div class="g-progress-fill" id="guide_chk_bar_${section}" style="width:${pct}%"></div>
+        </div>
+        <div class="guide-checklist">
+          ${cfg.items.map((item) => {
+            const done = Boolean(checks[item.id]);
+            const scopeLabel = item.role === 'all' ? 'Для всех' : (item.role === 'club' ? 'Владельцу' : 'Зрителю');
+            return `
+              <div class="guide-check-row ${done ? 'is-done' : ''}">
+                <label class="guide-check-label">
+                  <input type="checkbox" data-guide-chk="${e(item.id)}" data-guide-chk-sec="${section}" ${done ? 'checked' : ''} />
+                  <div class="guide-check-body">
+                    <div class="guide-check-title">
+                      <span>${e(item.title)}</span>
+                      <span class="guide-check-scope"> · ${scopeLabel}</span>
+                    </div>
+                    <div class="guide-check-desc">${e(item.desc)}</div>
+                  </div>
+                </label>
+                <a href="${e(item.href)}" class="btn alt sm guide-check-link">${e(item.linkText)} →</a>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>`;
+}
+
 interface FaqItem {
   id: string;
   q: string;
@@ -408,8 +698,6 @@ function renderInteractiveTimeMockup(mode: 'game' | 'real'): string {
 
 function renderSectionStart(helpers: GuideHelpers, checks: Record<string, boolean>, demoTMode: 'game' | 'real'): string {
   const { e, S } = helpers;
-  const completedCount = CHECKLIST_ITEMS.filter((it) => Boolean(checks[it.id])).length;
-  const pct = Math.round((completedCount / CHECKLIST_ITEMS.length) * 100);
   const isClub = S.me?.role === 'club';
 
   return `
@@ -468,42 +756,7 @@ function renderSectionStart(helpers: GuideHelpers, checks: Record<string, boolea
         ${renderInteractiveTimeMockup(demoTMode)}
       </div>
 
-      <div class="panel">
-        <div class="row sp" style="gap:10px;align-items:center;margin-bottom:8px">
-          <div>
-            <h2 style="margin:0">Чек-лист первого дня</h2>
-            <p class="muted small" style="margin:4px 0 0">Отмечайте выполненные пункты — удобно ориентироваться при первом визите.</p>
-          </div>
-          <div class="guide-progress-readout">
-            Выполнено: <b id="guide_chk_progress">${completedCount} / ${CHECKLIST_ITEMS.length}</b>
-          </div>
-        </div>
-        <div class="g-progress-track" aria-hidden="true">
-          <div class="g-progress-fill" id="guide_chk_bar" style="width:${pct}%"></div>
-        </div>
-
-        <div class="guide-checklist">
-          ${CHECKLIST_ITEMS.map((item) => {
-            const done = Boolean(checks[item.id]);
-            const scopeLabel = item.role === 'all' ? 'Для всех' : (item.role === 'club' ? 'Владельцу' : 'Зрителю');
-            return `
-              <div class="guide-check-row ${done ? 'is-done' : ''}">
-                <label class="guide-check-label">
-                  <input type="checkbox" data-guide-chk="${e(item.id)}" ${done ? 'checked' : ''} />
-                  <div class="guide-check-body">
-                    <div class="guide-check-title">
-                      <span>${e(item.title)}</span>
-                      <span class="guide-check-scope"> · ${scopeLabel}</span>
-                    </div>
-                    <div class="guide-check-desc">${e(item.desc)}</div>
-                  </div>
-                </label>
-                <a href="${e(item.href)}" class="btn alt sm guide-check-link">${e(item.linkText)} →</a>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
+      ${renderDayChecklistPanel('start', checks, e)}
 
       <div class="g-next-chapter-bar">
         <span class="muted small">Дальше разберём шкалу дедлайнов, 10 блоков выезда, премиальные, речь тренера и лимит 12+7</span>
@@ -604,7 +857,12 @@ const AWAY_BLOCKS: Array<{ num: string; title: string; desc: string }> = [
   { num: '10', title: 'Чек-лист и инвентарь', desc: 'Официальные мячи лиги, комплекты формы, аптечка и инвентарь начальника команды.' },
 ];
 
-function renderSectionDeadlines(pitchScenario: PitchScenario, selectedAwayBlock: number): string {
+function renderSectionDeadlines(
+  pitchScenario: PitchScenario,
+  selectedAwayBlock: number,
+  checks: Record<string, boolean>,
+  e: (s: any) => string
+): string {
   const curBlock = AWAY_BLOCKS[selectedAwayBlock] || AWAY_BLOCKS[0];
 
   return `
@@ -708,6 +966,8 @@ function renderSectionDeadlines(pitchScenario: PitchScenario, selectedAwayBlock:
       <div class="panel">
         ${renderInteractivePitchDemo(pitchScenario)}
       </div>
+
+      ${renderDayChecklistPanel('deadlines', checks, e)}
 
       <div class="g-next-chapter-bar">
         <button type="button" class="btn alt" data-guide-jump="start">← Назад: Старт</button>
@@ -816,8 +1076,13 @@ function renderInteractiveBankDemo(bankTab: BankDemoTab, calcEur: number): strin
   `;
 }
 
-function renderSectionClub(helpers: GuideHelpers, bankTab: BankDemoTab, calcEur: number): string {
-  const { S } = helpers;
+function renderSectionClub(
+  helpers: GuideHelpers,
+  bankTab: BankDemoTab,
+  calcEur: number,
+  checks: Record<string, boolean>
+): string {
+  const { e, S } = helpers;
   const isClub = S.me?.role === 'club';
 
   return `
@@ -952,6 +1217,8 @@ function renderSectionClub(helpers: GuideHelpers, bankTab: BankDemoTab, calcEur:
       <div class="panel">
         ${renderInteractiveBankDemo(bankTab, calcEur)}
       </div>
+
+      ${renderDayChecklistPanel('club', checks, e)}
 
       <div class="g-next-chapter-bar">
         <button type="button" class="btn alt" data-guide-jump="deadlines">← Назад: Дедлайны и тактика</button>
@@ -1154,7 +1421,9 @@ function renderSectionFan(
   demoPick: CouponPickKey,
   demoStake: number,
   demoMarket: MarketGroupKey,
-  statsTab: StatsTabKey
+  statsTab: StatsTabKey,
+  checks: Record<string, boolean>,
+  e: (s: any) => string
 ): string {
   const curStats = STATS_TABS_INFO[statsTab];
 
@@ -1295,6 +1564,8 @@ function renderSectionFan(
         </div>
       </div>
 
+      ${renderDayChecklistPanel('fan', checks, e)}
+
       <div class="g-next-chapter-bar">
         <button type="button" class="btn alt" data-guide-jump="club">← Назад: Кабинет клуба</button>
         <button type="button" class="btn" data-guide-jump="leagues">Глава 5: Лиги, Кубок и FAQ →</button>
@@ -1303,7 +1574,7 @@ function renderSectionFan(
   `;
 }
 
-function renderSectionLeagues(): string {
+function renderSectionLeagues(checks: Record<string, boolean>, e: (s: any) => string): string {
   return `
     <div class="guide-section-stack">
       <div class="panel">
@@ -1407,11 +1678,18 @@ function renderSectionLeagues(): string {
           <button type="button" class="btn alt sm" data-guide-jump="faq">Частые вопросы и лайфхаки →</button>
         </div>
       </div>
+
+      ${renderDayChecklistPanel('leagues', checks, e)}
     </div>
   `;
 }
 
-function renderSectionFaq(e: (s: any) => string, openIds: Set<string>, appVer: string): string {
+function renderSectionFaq(
+  e: (s: any) => string,
+  openIds: Set<string>,
+  appVer: string,
+  checks: Record<string, boolean>
+): string {
   const vTag = 'v' + String(appVer || '1.0.1').replace(/^v/i, '');
   return `
     <div class="guide-section-stack">
@@ -1463,6 +1741,8 @@ function renderSectionFaq(e: (s: any) => string, openIds: Set<string>, appVer: s
           <a href="/login" class="btn sm">🔑 Войти по коду клуба</a>
         </div>
       </div>
+
+      ${renderDayChecklistPanel('faq', checks, e)}
     </div>
   `;
 }
@@ -1501,15 +1781,15 @@ function renderGuidePage(app: HTMLElement, helpers: GuideHelpers, rawSection?: s
   const paint = () => {
     const bodyHtml =
       activeSection === 'deadlines'
-        ? renderSectionDeadlines(pitchScenario, selectedAwayBlock)
+        ? renderSectionDeadlines(pitchScenario, selectedAwayBlock, checks, e)
         : activeSection === 'club'
-          ? renderSectionClub(helpers, bankTab, calcEur)
+          ? renderSectionClub(helpers, bankTab, calcEur, checks)
           : activeSection === 'fan'
-            ? renderSectionFan(demoPick, demoStake, demoMarket, statsTab)
+            ? renderSectionFan(demoPick, demoStake, demoMarket, statsTab, checks, e)
             : activeSection === 'leagues'
-              ? renderSectionLeagues()
+              ? renderSectionLeagues(checks, e)
               : activeSection === 'faq'
-                ? renderSectionFaq(e, openFaq, String(S.st?.version || '1.0.1'))
+                ? renderSectionFaq(e, openFaq, String(S.st?.version || '1.0.1'), checks)
                 : renderSectionStart(helpers, checks, demoTMode);
 
     setHtml(app, `
@@ -1654,17 +1934,20 @@ function renderGuidePage(app: HTMLElement, helpers: GuideHelpers, rawSection?: s
 
     app.querySelectorAll('[data-guide-chk]').forEach((chk) => {
       (chk as HTMLInputElement).onchange = () => {
-        const id = (chk as HTMLElement).dataset.guideChk || '';
+        const el = chk as HTMLElement;
+        const id = el.dataset.guideChk || '';
+        const sec = (el.dataset.guideChkSec || activeSection) as GuideSectionKey;
         if (!id) return;
         checks[id] = (chk as HTMLInputElement).checked;
         safeWriteChecks(checks);
         const row = chk.closest('.guide-check-row');
         if (row) row.classList.toggle('is-done', checks[id]);
-        const doneCnt = CHECKLIST_ITEMS.filter((it) => Boolean(checks[it.id])).length;
-        const progEl = app.querySelector('#guide_chk_progress');
-        if (progEl) progEl.textContent = `${doneCnt} / ${CHECKLIST_ITEMS.length}`;
-        const barEl = app.querySelector('#guide_chk_bar') as HTMLElement | null;
-        if (barEl) barEl.style.width = `${Math.round((doneCnt / CHECKLIST_ITEMS.length) * 100)}%`;
+        const list = CHAPTER_CHECKLISTS[sec]?.items || CHECKLIST_ITEMS;
+        const doneCnt = list.filter((it) => Boolean(checks[it.id])).length;
+        const progEl = app.querySelector(`#guide_chk_progress_${sec}`);
+        if (progEl) progEl.textContent = `${doneCnt} / ${list.length}`;
+        const barEl = app.querySelector(`#guide_chk_bar_${sec}`) as HTMLElement | null;
+        if (barEl) barEl.style.width = `${list.length ? Math.round((doneCnt / list.length) * 100) : 0}%`;
       };
     });
 
